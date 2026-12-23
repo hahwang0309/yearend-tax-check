@@ -1,81 +1,83 @@
-**🌐 언어 선택:** **한국어** | [English](./README.en.md)
+**🌐 Language:** **English** | [한국어](./README.ko.md)
 
-# 🧮 연말정산 누락 체크 — 무료 간이 계산기 (2026년 귀속)
+# 🧮 2026 Korean Year-End Tax Check — Free Browser Calculator
 
-**▶ 바로 써보기: https://hahwang0309.github.io/yearend-tax-check/**
+**▶ Try it live: https://hahwang0309.github.io/yearend-tax-check/**
 
-총급여와 지출 6가지만 입력하면 **2026년 귀속 연말정산에서 놓치기 쉬운 세액공제·환급액 추정치**, **홈택스 간소화에 자동으로 안 잡히는 영수증 체크리스트**, **연금저축·IRP 남은 납입 한도**를 브라우저에서 바로 계산해 주는 단일 HTML 웹 계산기입니다.
+Enter your gross salary and just six spending categories, and this single-file HTML calculator immediately estimates your **commonly missed tax credits and expected refund for the 2026 tax year (Korean *Yeonmal-jeongsan* / year-end tax settlement)**, gives you a **checklist of receipts that Hometax's simplified statement does not capture automatically**, and shows your **remaining pension savings / IRP contribution limits** — all computed right in your browser.
 
-> ⚠️ **참고용 간이 추정치** · 입력값은 **브라우저 밖으로 전송·저장되지 않습니다** (가입·로그인·쿠키·분석 도구 없음)
+> ⚠️ **Rough estimate for reference only** · Your inputs are **never sent or stored outside your browser** (no sign-up, no login, no cookies, no analytics)
 
 [![Live](https://img.shields.io/badge/live-yearend--tax--check-223468)](https://hahwang0309.github.io/yearend-tax-check/)
 
 ---
 
-## 🧭 이 저장소는 **「2027 세금·지출 대시보드 엑셀」과 함께 쓰는 짝꿍 워크플로**입니다
+## 🧭 This repository is the **companion workflow** to the **"2027 Tax & Expense Dashboard" Excel workbook**
 
-**이 웹 계산기(무료)로 먼저 빠르게 점검하고 → 엑셀 대시보드로 1년 치를 관리하세요.**
+**Run a quick check with this free web calculator first → then manage your whole year in the Excel dashboard.**
 
-| 단계 | 무엇을 하나 | 어디서 |
+| Step | What it does | Where |
 | --- | --- | --- |
-| **Step 1 · 이 웹 계산기 (무료)** | 12월/연말정산 시즌에 놓치기 쉬운 **공제 6항목**과 **홈택스 간소화 누락 영수증**을 **1분 만에 빠른 점검**하고 결과를 **CSV로 내보내기** | ▶ https://hahwang0309.github.io/yearend-tax-check/ |
-| **Step 2 · 2027 세금·지출 대시보드 엑셀** (**Launch Price $10**, 정가 $19) | 웹 계산기에서 찾은 항목과 1년치 수입·지출·영수증을 **수식 자동 계산(5시트)**으로 쭉 관리 | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
-| 🎁 무료 스타터 | **무료 N잡 세금 계산기 · 체크리스트 (`$0+`)** — 1시트 엑셀 + 1페이지 PDF | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
+| **Step 1 · This web calculator (free)** | A **1-minute quick check** of **6 commonly missed tax credits** and **receipts missing from the Hometax simplified statement**, with **CSV export** of the results | ▶ https://hahwang0309.github.io/yearend-tax-check/ |
+| **Step 2 · 2027 Tax & Expense Dashboard Excel** (**Launch Price $10**, list price $19) | Track the items you found here plus a full year of income, expenses and receipts with **auto-calculating formulas (5 sheets)** | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
+| 🎁 Free starter | **Free side-hustle (N-job) tax calculator & checklist (`$0+`)** — 1-sheet Excel + 1-page PDF | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
+| 📦 3-in-1 bundle | **2027 Solo Complete Bundle ($17)** — the dashboard and companion tools together | [Gumroad](https://ghkdgk.gumroad.com/l/2027-solo-complete-bundle) |
 
-> **왜 같이 쓰나요?** 웹 계산기에서 "아, 이 공제를 빠뜨리겠구나" 하고 찾은 항목을, 엑셀 대시보드에 한 줄씩 적어 두면 1년 내내 누적되어 연말정산 때 그대로 씁니다. 이 웹 계산기는 그 **1분짜리 첫 점검(Step 1)**용 무료 도구이고, 대시보드는 **연중 관리(Step 2)**용 엑셀입니다.
+> **Why use them together?** When the web calculator points out "oh, I'd be leaving this deduction on the table," jot that item into the Excel dashboard — it accumulates all year and becomes your year-end settlement checklist. This web calculator is the **1-minute first check (Step 1)** and the dashboard is the **year-round tracking tool (Step 2)**.
 
-*제작자가 직접 만든 디지털 상품 링크가 포함되어 있습니다. (Disclosure: links to digital products made by the author.)*
+*This page includes links to digital products made by the author. (Disclosure: links to digital products made by the author.)*
 
 ---
 
-## ✨ 이 웹 계산기가 해주는 것 (Step 1)
+## ✨ What this web calculator does (Step 1)
 
-- **놓치기 쉬운 세액공제 6항목** — 의료비·안경/콘택트렌즈, 월세, 연금저축·IRP, 교복·체육복, 취학 전 학원비·현금 진료비, 기부금
-- **예상 세액공제·환급액** — 총급여로 한계세율 자동 추정(6~45%, 직접 선택 가능), 항목별 breakdown
-- **연금저축·IRP 남은 납입 한도 게이지** — 12월 31일 마감 전 추가로 넣을 수 있는 금액과 절세액
-- **직접 챙길 영수증 체크리스트** — 홈택스 간소화에 자동 조회되지 않는 서류를 체크박스로 정리
-- **결과 텍스트 복사 · CSV 저장** — CSV는 UTF-8 BOM 포함이라 엑셀에서 바로 열림 (엑셀 대시보드로 가져가기 좋음)
-- 외부 CDN·폰트·스크립트·이미지 0개 — 오프라인·모바일·데스크톱 모두 동작
+- **6 commonly missed tax credits** — medical expenses & eyeglasses/contact lenses, monthly rent, pension savings · IRP, school uniforms & gym clothes, pre-school academy fees & cash medical bills, donations
+- **Estimated tax credit & refund** — marginal tax rate estimated automatically from gross salary (6–45%, or pick it yourself), with a per-item breakdown
+- **Remaining pension savings · IRP limit gauge** — how much more you can contribute, and the tax you save, before the December 31 deadline
+- **Do-it-yourself receipt checklist** — checkboxes for documents that Hometax's simplified statement does not fetch automatically
+- **Copy results · Save as CSV** — the CSV includes a UTF-8 BOM so it opens straight in Excel (handy for importing into the Excel dashboard)
+- Zero external CDN, fonts, scripts or images — works offline, on mobile and desktop
 
-| 항목 | 간이 기준 (2026년 귀속) |
+| Item | Simplified rule (tax year 2026) |
 | --- | --- |
-| 의료비 · 안경·콘택트렌즈 | 병원·약국·현금 진료비 합계 − 총급여 3% → **15%** · 안경·콘택트렌즈 **1인당 50만원 한도** |
-| 월세 세액공제 | 총급여 8,000만원 이하 무주택 세대주 · 연 **1,000만원 한도** · 5,500만원 이하 **17%** / 초과 **15%** |
-| 연금저축 · IRP | 연금저축 600만원 + IRP 300만원 = **합산 900만원 한도** · 5,500만원 이하 **16.5%** / 초과 **13.2%** |
-| 교복 · 체육복 구입비 | **학생 1인당 50만원 한도** × 15% |
-| 취학 전 학원비 · 현금 진료비 | 아이 **1인당 300만원 한도** × 15% · 현금 진료비는 의료비 합계에 합산 |
-| 기부금 | 총급여 **30% 한도** · 1,000만원 이하 15% / 초과분 30% |
+| Medical expenses · eyeglasses/contact lenses | (Hospital, pharmacy & cash medical bills) − 3% of gross salary → **15%** · eyeglasses/contact lenses capped at **KRW 500,000 per person** |
+| Monthly rent tax credit | Owner-occupant household head with gross salary ≤ KRW 80M · **KRW 10M/year cap** · **17%** if ≤ KRW 55M, otherwise **15%** |
+| Pension savings · IRP | Pension savings KRW 6M + IRP KRW 3M = **combined KRW 9M cap** · **16.5%** if ≤ KRW 55M, otherwise **13.2%** |
+| School uniforms · gym clothes | **KRW 500,000 cap per student** × 15% |
+| Pre-school academy fees · cash medical bills | **KRW 3M cap per child** × 15% · cash medical bills also count toward total medical expenses |
+| Donations | **30% of gross salary cap** · 15% up to KRW 10M, 30% on the excess |
 
-## 📌 사용 방법
+## 📌 How to use
 
-1. https://hahwang0309.github.io/yearend-tax-check/ 를 엽니다.
-2. **총급여(만원)** 를 입력하면 한계세율이 자동으로 추정됩니다. (직접 선택 가능)
-3. 해당하는 지출 항목 금액만 입력하면 결과 카드가 실시간으로 갱신됩니다.
-4. 결과 카드에서 **결과 텍스트 복사** 또는 **CSV 저장**으로 결과를 보관하세요.
+1. Open https://hahwang0309.github.io/yearend-tax-check/.
+2. Enter your **gross salary (in KRW 10,000 units)**; the marginal tax rate is estimated automatically (you can also choose it yourself).
+3. Enter the amounts for the categories that apply — the result cards update in real time.
+4. Use **Copy results** or **Save as CSV** on the result card to keep your summary.
 
-## 🔗 함께 보면 좋은 자료 · 구매 링크
+## 🔗 Related resources · purchase links
 
-| 자료 | 내용 | 링크 |
+| Resource | What's inside | Link |
 | --- | --- | --- |
-| 📝 연말정산 체크 가이드 (티스토리) | 공제 5~6가지·준비물·일정 정리 | https://notion55111.tistory.com/14 |
-| 🆓 무료 N잡 세금 계산기 · 체크리스트 (`$0+`) | 1시트 엑셀 + 1페이지 PDF 체크리스트 | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
-| 💼 **2027 세금·지출 대시보드 엑셀** (5시트 + PDF 가이드) — **Launch Price $10** (정가 $19) | 수입·지출·손익·세금 자동 집계, 1년 치 관리 | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
+| 📝 Year-end tax check guide (Tistory blog, **Korean**) | 5–6 deductions, what to prepare, key dates | https://notion55111.tistory.com/14 |
+| 🆓 Free side-hustle tax calculator & checklist (`$0+`) | 1-sheet Excel + 1-page PDF checklist | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
+| 💼 **2027 Tax & Expense Dashboard Excel** (5 sheets + PDF guide) — **Launch Price $10** (list $19) | Income, expenses, P&L and tax tallied automatically, for year-round tracking | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
+| 📦 3-in-1 bundle — **2027 Solo Complete Bundle ($17)** | Dashboard + companion products in one bundle | [Gumroad](https://ghkdgk.gumroad.com/l/2027-solo-complete-bundle) |
 
-## ⚠️ 참고용 간이 추정치 안내
+## ⚠️ Disclaimer
 
-이 계산기는 **참고용 간이 추정치**를 제공하는 도구이며, 실제 결정세액·환급액을 보장하지 않습니다. 최종 금액은 국세청 홈택스 연말정산 간소화 자료와 회사의 연말정산 결과를 기준으로 확인하세요.
+This calculator provides **rough estimates for reference only** and does not guarantee your actual determined tax or refund. Check the final figure against your Hometax simplified statement (국세청 홈택스 연말정산 간소화) and your employer's year-end settlement result.
 
-- 부양가족·국민연금·기타 소득공제, 표준세액공제 비교, 지방소득세 반영분, 자녀세액공제, 신용카드 소득공제 등은 단순화되어 있습니다.
-- 세법·한도는 바뀔 수 있으므로 사용 시점의 기준을 직접 확인하세요.
+- Dependents, National Pension, other income deductions, the standard tax credit comparison, local income tax, child tax credits and credit-card income deductions are simplified.
+- Tax rules and limits can change — check the rules in effect at the time you use it.
 
-## 🔒 개인정보 보호
+## 🔒 Privacy
 
-- **입력값을 서버로 전송하거나 어디에도 저장하지 않습니다.** (회원가입·로그인 없음, 쿠키·로컬스토리지·분석 도구 없음)
-- 계산은 전적으로 사용자의 브라우저 안에서만 이루어집니다.
-- 외부 스크립트·폰트·이미지를 불러오지 않으므로 오프라인에서도 동작합니다.
+- **Your inputs are never sent to a server or stored anywhere.** (No sign-up or login; no cookies, localStorage or analytics.)
+- All calculations happen entirely inside your browser.
+- No external scripts, fonts or images are loaded, so it also works offline.
 
-## 📁 파일 구성
+## 📁 Files
 
-- `index.html` — 계산기 본체 (단일 HTML 파일, 외부 리소스 0개)
-- `README.md` — 이 문서 (한국어)
-- `README.en.md` — English version
+- `index.html` — the calculator itself (single HTML file, zero external resources)
+- `README.md` — this English document (English default)
+- `README.ko.md` — Korean documentation
