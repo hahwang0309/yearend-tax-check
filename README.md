@@ -1,3 +1,5 @@
+**🌐 언어 선택:** **한국어** | [English](./README.en.md)
+
 # 🧮 연말정산 누락 체크 — 무료 간이 계산기 (2026년 귀속)
 
 **▶ 바로 써보기: https://hahwang0309.github.io/yearend-tax-check/**
@@ -59,8 +61,6 @@
 | 🆓 무료 N잡 세금 계산기 · 체크리스트 (`$0+`) | 1시트 엑셀 + 1페이지 PDF 체크리스트 | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
 | 💼 **2027 세금·지출 대시보드 엑셀** (5시트 + PDF 가이드) — **Launch Price $10** (정가 $19) | 수입·지출·손익·세금 자동 집계, 1년 치 관리 | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
 
-*(One-line English: A free single-file Korean year-end tax estimate calculator — Step 1, a 1-minute check — meant to be used together with the author's $10 "2027 Solopreneur Profit, Expense & Tax Dashboard" Excel workbook (launch price, list $19) for year-round tracking; a free $0+ N-job tax calculator is included below.)*
-
 ## ⚠️ 참고용 간이 추정치 안내
 
 이 계산기는 **참고용 간이 추정치**를 제공하는 도구이며, 실제 결정세액·환급액을 보장하지 않습니다. 최종 금액은 국세청 홈택스 연말정산 간소화 자료와 회사의 연말정산 결과를 기준으로 확인하세요.
@@ -77,16 +77,5 @@
 ## 📁 파일 구성
 
 - `index.html` — 계산기 본체 (단일 HTML 파일, 외부 리소스 0개)
-- `README.md` — 이 문서
-
-## English
-
-A single-file, dependency-free browser calculator for a quick estimate of 2026 Korean year-end tax deductions (medical expenses, monthly rent, pension/IRP, school uniforms, pre-school tuition, donations), a checklist for receipts not auto-reported to Hometax, and remaining pension/IRP contribution limits. Works offline; no data leaves your browser.
-
-**Live**: https://hahwang0309.github.io/yearend-tax-check/
-
-**Pairing workflow**: **Step 1 — this free calculator** (1-minute check of 6 often-missed deductions, missing-receipt checklist, CSV export) → **Step 2 — the 2027 Solopreneur Profit, Expense & Tax Dashboard Excel workbook** ($10 launch price, list $19; 5 auto-calculating sheets) for tracking income, expenses and receipts all year.
-
-**Related links (author's own digital products)**: [Free N-job tax calculator ($0+)](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [$10 Solopreneur Tax Dashboard](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Korean guide post](https://notion55111.tistory.com/14)
-
-**Disclaimer**: For reference only — estimates may differ from the official year-end tax settlement result. Verify final figures with Hometax (국세청 홈택스). No input data is sent or stored anywhere; everything runs locally in the browser.
+- `README.md` — 이 문서 (한국어)
+- `README.en.md` — English version
