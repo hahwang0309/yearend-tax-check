@@ -19,12 +19,39 @@
 | 단계 | 무엇을 하나 | 어디서 |
 | --- | --- | --- |
 | **Step 1 · 이 웹 계산기 (무료)** | 12월/연말정산 시즌에 놓치기 쉬운 **공제 6항목**과 **홈택스 간소화 누락 영수증**을 **1분 만에 빠른 점검**하고 결과를 **CSV로 내보내기** | ▶ https://hahwang0309.github.io/yearend-tax-check/ |
-| **Step 2 · 2027 세금·지출 대시보드 엑셀** (**Launch Price $10**, 정가 $19) | 웹 계산기에서 찾은 항목과 1년치 수입·지출·영수증을 **수식 자동 계산(5시트)**으로 쭉 관리 | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
+| **Step 2 · 2027 세금·지출 대시보드 엑셀** (**Launch Price $10**, 정가 $19) | 웹 계산기에서 찾은 항목과 1년치 수입·지출·영수증을 **수식 자동 계산(6시트 · 7개국 · 9개 통화)** + **AI-Agent Ready 팩**(2페이지 Quickstart + `AI_AGENT_GUIDE_KR.md/.pdf` + 설치형 `.skill`)**으로 쭉 관리 | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
 | 🎁 무료 스타터 | **무료 N잡 세금 계산기 · 체크리스트 (`$0+`)** — 1시트 엑셀 + 1페이지 PDF | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
 
 > **왜 같이 쓰나요?** 웹 계산기에서 "아, 이 공제를 빠뜨리겠구나" 하고 찾은 항목을, 엑셀 대시보드에 한 줄씩 적어 두면 1년 내내 누적되어 연말정산 때 그대로 씁니다. 이 웹 계산기는 그 **1분짜리 첫 점검(Step 1)**용 무료 도구이고, 대시보드는 **연중 관리(Step 2)**용 엑셀입니다.
 
 *제작자가 직접 만든 디지털 상품 링크가 포함되어 있습니다. (Disclosure: links to digital products made by the author.)*
+
+---
+
+## 🤖 AI-Agent Ready — 손으로도, 개인 AI 에이전트와도 (대시보드 v2.0)
+
+**손으로 직접 써도 되고, 개인 AI 에이전트와 함께 써도 됩니다.** **2027 세금·지출 대시보드 엑셀**(v2.0: **6시트 · 7개국 · 9개 통화**, 수식 1,334개 자동 계산)은 드롭다운과 자동 계산으로 수동 입력이 그대로 되고, 같은 워크북을 **Claude·ChatGPT·뮤즈(Muse)·피클(Pickle) 같은 개인 AI 에이전트나 로컬 에이전트(Hermes + Ollama / LM Studio)**에 그대로 활용할 수도 있습니다(각 서비스와 공식 제휴·보증 관계는 아닌 호환 안내). 에이전트에는 `AI_AGENT_GUIDE_KR.md`를 주거나, 이미 만들어 둔 `tax-dashboard-bookkeeping-kr-v2.skill` 패키지를 설치하면 됩니다.
+
+대시보드 v2는 한글판(`v2_KR`)과 영문판(`v2_FINAL_EN`) 두 가지로 제공되며, 두 판 모두에 **AI-Agent Ready 팩**이 함께 들어갑니다 — 사람용 2페이지 가이드 + AI 에이전트용 머신리더블 명세서:
+
+| 파일 (한글판 기준) | 대상 | 내용 |
+| --- | --- | --- |
+| `사용가이드_2p_요약_KR.pdf` | **사람** | 2페이지 빠른 시작: 1년 세금 관리 3단계, 민감정보 마스킹 체크리스트, 클라우드 vs 로컬 AI, AI 결과 검수 5가지, 면책 고지 (영문판: `Human_Quickstart_2p.pdf`) |
+| `AI_AGENT_GUIDE_KR.md` | **AI 에이전트** | 전체 명세: 시트·열·셀 범위, 드롭다운 값, 수식 보호 규칙, 입력 절차, 검증 체크리스트 (영문판: `AI_AGENT_GUIDE.md`) |
+| `AI_AGENT_GUIDE_KR.pdf` | 사람(선택) | 같은 가이드의 열람용 PDF — 에이전트에게 뭘 시켰는지 궁금하면 이 파일 (영문판: `AI_AGENT_GUIDE.pdf`) |
+| `workbook_schema_kr.json` | **AI 에이전트** | 배포용 v2 워크북에서 추출한 머신리더블 스키마(시트·열·범위·국가·통화) (영문판: `workbook_schema.json`) |
+| `tax-dashboard-bookkeeping-kr-v2.skill` | **AI 에이전트**(선택) | 바로 설치하는 스킬 패키지: `SKILL.md`, 이 가이드, v2 워크북, `scripts/fill_dashboard.py` (영문판: `tax-dashboard-bookkeeping-v2.skill`) |
+
+**사람은 2페이지 PDF, 에이전트에게는 `AI_AGENT_GUIDE_KR.md`를 주세요.** 에이전트가 가이드 + 워크북 사본 + 수입·지출 자료(은행·플랫폼 CSV, PDF 인보이스, 영수증)를 받으면 **복사본의 노란 입력 셀만** 채우고, 수식과 원본은 건드리지 않으며, 애매한 건 `NEEDS_REVIEW`로 표시해 변경 요약·검토 목록을 돌려줍니다.
+
+**7개국 · 9개 통화 지원.** `대시보드!C3`에서 국가(미국·대한민국·영국·캐나다·호주·뉴질랜드·싱가포르)를 고르면 세율·장부 통화·과세연도 시작월·납부 기한이 자동으로 바뀌고, 수입은 `USD`·`EUR`·`GBP`·`CAD`·`KRW`·`AUD`·`NZD`·`SGD`·`JPY` 9개 통화로 입력해 직접 환율을 넣을 수 있습니다. 한글판 워크북 `2027_1인사업자_수익지출세금_대시보드_v2_KR.xlsx`는 기본 국가가 `South Korea (대한민국)`이고 시트 6개(대시보드·수입입력·지출경비·월별손익_세금·국가별세율·사용가이드)가 모두 한글입니다.
+
+- **민감정보 마스킹 먼저.** 주민등록번호/SSN, 계좌번호, 카드번호 전체(`Card 4417` 형식만), 비밀번호·2단계 인증 코드, 비밀 유지 고객명은 가리고 주세요. 클라우드 AI에 올린 자료는 내 컴퓨터를 떠나 제공자 서버에서 처리·보관될 수 있습니다.
+- **클라우드 AI vs 로컬 에이전트.** ChatGPT·Claude·Gemini 등 클라우드 AI는 가장 쉽지만 마스킹한 파일만 올리세요. 아무것도 올리기 싫다면 **로컬 에이전트(Hermes + Ollama / LM Studio 로컬 모델)**를 쓰세요(도구 호출이 되는 14B~32B급 모델 이상 권장). AI 없이 직접 입력해도 됩니다.
+- **재사용 스킬로 만들어 반복하기.** 다운로드에 이미 **`tax-dashboard-bookkeeping-kr-v2.skill`**(`SKILL.md` + 가이드 + v2 워크북 + 입력 스크립트) 패키지가 들어 있어 설치만 하면 됩니다. 직접 만들려면 가이드를 읽힌 에이전트에게 *“AI_AGENT_GUIDE_KR.md를 내 세금 장부 정리용 스킬로 만들어 줘.”* (English: *“Turn AI_AGENT_GUIDE.md into a reusable skill for my tax bookkeeping.”*)라고 하면 Claude Code·Codex·Hermes 등에서 스킬로 저장되어, 다음 분기부터는 *“세금 대시보드 정리 — 이번 분기 수입·지출 장부 채워줘.”* 한 줄이면 됩니다.
+- **이 계산기 저장소를 에이전트 안에서 실행.** `git clone https://github.com/hahwang0309/yearend-tax-check.git` — 이 저장소는 **외부 스크립트·폰트·서버 호출이 전혀 없는 단일 `index.html`**입니다. 에이전트 작업 폴더에 클론(또는 `index.html` 다운로드)해 두면 에이전트가 자기 브라우저/환경에서 그대로 열어 간이 점검을 돌리고 결과(결과 복사 / CSV 저장)를 대시보드에 가져올 수 있습니다.
+- **AI 결과 검수 5가지:** 거래·날짜가 한 번씩, 내 세금 연도 안에 있는지 · 합계가 플랫폼 정산서와 맞는지 · 드롭다운 값과 공제 여부·공제율이 맞는지 · 수식이 그대로이고 `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?`이 없는지 · 검토 플래그를 내가 모두 확인했는지.
+- **책임 고지.** 워크북과 AI 결과는 **계획·정리용 도구이며 세무·법률 자문이 아닙니다**. AI 결과는 틀릴 수 있고, 신고하는 모든 숫자의 정확성과 개인정보 제공 여부·위험은 **사용자 본인 책임**입니다. 클라우드 AI에 자료를 제공하기로 했다면 그 위험도 본인이 감수하는 것이고, 싫으면 로컬 에이전트를 쓰거나 AI를 쓰지 마세요. 신고 전에는 세무 전문가와 최종 확인하세요.
 
 ---
 
@@ -59,7 +86,7 @@
 | --- | --- | --- |
 | 📝 연말정산 체크 가이드 (티스토리) | 공제 5~6가지·준비물·일정 정리 | https://notion55111.tistory.com/14 |
 | 🆓 무료 N잡 세금 계산기 · 체크리스트 (`$0+`) | 1시트 엑셀 + 1페이지 PDF 체크리스트 | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
-| 💼 **2027 세금·지출 대시보드 엑셀** (5시트 + PDF 가이드) — **Launch Price $10** (정가 $19) | 수입·지출·손익·세금 자동 집계, 1년 치 관리 | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
+| 💼 **2027 세금·지출 대시보드 엑셀** — v2 · **6시트 · 7개국 · 9개 통화** + AI-Agent Ready 팩(2페이지 Quickstart + `AI_AGENT_GUIDE_KR.md/.pdf` + `workbook_schema_kr.json` + `tax-dashboard-bookkeeping-kr-v2.skill` + 사용가이드 시트) — **Launch Price $10** (정가 $19) | 수입·지출·손익·세금 자동 집계, 1년 치 관리 | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
 
 ## ⚠️ 참고용 간이 추정치 안내
 

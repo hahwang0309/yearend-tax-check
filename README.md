@@ -19,13 +19,41 @@ Enter your gross salary and just six spending categories, and this single-file H
 | Step | What it does | Where |
 | --- | --- | --- |
 | **Step 1 · This web calculator (free)** | A **1-minute quick check** of **6 commonly missed tax credits** and **receipts missing from the Hometax simplified statement**, with **CSV export** of the results | ▶ https://hahwang0309.github.io/yearend-tax-check/ |
-| **Step 2 · 2027 Tax & Expense Dashboard Excel** (**Launch Price $10**, list price $19) | Track the items you found here plus a full year of income, expenses and receipts with **auto-calculating formulas (5 sheets)** | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
+| **Step 2 · 2027 Tax & Expense Dashboard Excel** (**Launch Price $10**, regular price $19) | Track the items you found here plus a full year of income, expenses and receipts with **auto-calculating formulas (6 sheets · 7 countries · 9 currencies)** + **AI-Agent Ready pack** (2-page Quickstart + `AI_AGENT_GUIDE.md/.pdf` + installable `.skill`) | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
 | 🎁 Free starter | **Free side-hustle (N-job) tax calculator & checklist (`$0+`)** — 1-sheet Excel + 1-page PDF | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
 | 📦 3-in-1 bundle | **2027 Solo Complete Bundle ($17)** — the dashboard and companion tools together | [Gumroad](https://ghkdgk.gumroad.com/l/2027-solo-complete-bundle) |
 
 > **Why use them together?** When the web calculator points out "oh, I'd be leaving this deduction on the table," jot that item into the Excel dashboard — it accumulates all year and becomes your year-end settlement checklist. This web calculator is the **1-minute first check (Step 1)** and the dashboard is the **year-round tracking tool (Step 2)**.
 
 *This page includes links to digital products made by the author. (Disclosure: links to digital products made by the author.)*
+
+---
+
+## 🤖 AI-Agent Ready — hand your tax bookkeeping to an AI agent (dashboard v2.0)
+
+**Use it by hand or with your personal AI agent — your choice.** The **2027 Tax & Expense Dashboard** (v2.0: **6 sheets · 7 countries · 9 currencies**, 1,334 built-in formulas) works fully manually with dropdowns and automatic calculations — and the same workbook is **compatible with personal AI agents such as Claude, ChatGPT, Muse (뮤즈), Pickle (피클), or a local agent like Hermes + Ollama / LM Studio** (independent tools; no affiliation or endorsement implied). Hand the agent `AI_AGENT_GUIDE.md`, or install the ready-made `tax-dashboard-bookkeeping-v2.skill` package.
+
+It ships with an **AI-Agent Ready pack** — a 2-page human guide plus a full machine-readable spec for your AI agent:
+
+| File | For | What it is |
+| --- | --- | --- |
+| `Human_Quickstart_2p.pdf` | **You** | 2-page quick start: 3-step tax year setup, masking checklist, cloud vs local AI, 5 review checks, disclaimer |
+| `AI_AGENT_GUIDE.md` | **Your AI agent** | Complete spec: exact sheet/column/cell ranges, dropdown values, formula-protection rules, ingestion workflow, verification checklist |
+| `AI_AGENT_GUIDE.pdf` | You (optional) | Printable reading copy of the same guide — curious what your agent was told? Read this |
+| `workbook_schema.json` | **Your AI agent** | Machine-readable schema of the shipped v2 workbook (sheets, columns, ranges, countries, currencies) |
+| `tax-dashboard-bookkeeping-v2.skill` | **Your AI agent** (optional) | Ready-to-install skill package: `SKILL.md`, this guide, the v2 workbook and `scripts/fill_dashboard.py` |
+
+**People read the 2-page PDF; the agent gets `AI_AGENT_GUIDE.md`.** Give the agent the guide, a copy of the workbook and your income/expense records (bank or platform CSV, PDF invoices, receipts). It writes **only the yellow input cells** on a copy, never overwrites formulas or the original, flags anything uncertain as `NEEDS_REVIEW`, and returns a change summary and review list.
+
+**Built for 7 countries and 9 currencies.** Pick your country in `Dashboard!C3` (United States, South Korea, United Kingdom, Canada, Australia, New Zealand, Singapore) and the workbook sets the tax rules, book currency, tax-year start month and payment dates; income can be entered in any of 9 currencies (`USD`, `EUR`, `GBP`, `CAD`, `KRW`, `AUD`, `NZD`, `SGD`, `JPY`) at your own FX rate.
+
+- **Mask sensitive data first.** Remove or mask national ID / SSN, bank account and routing numbers, full card numbers (write `Card 4417` style), passwords and 2FA codes, and client names under NDA. Anything you upload to a cloud AI leaves your computer and may be processed by that provider.
+- **Cloud AI vs local agent.** Cloud assistants (ChatGPT, Claude, Gemini, …) are easiest — use masked files only. If you would rather upload nothing, run a **local agent: Hermes + a local model via Ollama or LM Studio** (14B–32B class with tool use is a practical minimum). Or skip AI — the workbook works fully by hand.
+- **Install the bundled skill — or turn the guide into your own.** The download includes a ready-to-install **`tax-dashboard-bookkeeping-v2.skill`** (`SKILL.md`, guide, v2 workbook and fill script) for Claude Code, Codex, Hermes and similar harnesses. Prefer your own agent? Once it has read the guide, ask: *“Turn AI_AGENT_GUIDE.md into a reusable skill for my tax bookkeeping.”* (한글: *“AI_AGENT_GUIDE.md를 내 세금 장부 정리용 스킬로 만들어 줘.”*) — next quarter it is one line: *“Use the tax-dashboard-bookkeeping skill on this quarter's statements.”*
+- **Run this calculator repo inside your agent.** `git clone https://github.com/hahwang0309/yearend-tax-check.git` — this repo is a **single `index.html` with zero external scripts, fonts or images and no server calls**. Clone it (or download `index.html`) into the agent's local folder and the agent can open it in its own browser/environment, run the quick check, and copy the results (Copy results / Save as CSV) into the dashboard.
+- **Review the AI's work (5 checks):** rows and dates appear once and inside your tax year · totals match platform statements · only dropdown categories and correct Yes/No, Deductible % · formulas intact and no `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?` · every review flag answered by you.
+- **Your responsibility.** The workbook and AI output are **planning tools, not tax or legal advice**. AI can be wrong or incomplete; you are responsible for the accuracy of every number you report or file. If you choose to share data with a cloud AI service you accept the privacy risk — otherwise use a local agent or don't use AI. Confirm final figures with a qualified tax professional before filing.
+- **Also available in Korean (`v2_KR`).** A fully Korean edition ships the Korean workbook (`2027_1인사업자_수익지출세금_대시보드_v2_KR.xlsx`, default country South Korea), `사용가이드_2p_요약_KR.pdf`, `AI_AGENT_GUIDE_KR.md/.pdf`, `workbook_schema_kr.json` and `tax-dashboard-bookkeeping-kr-v2.skill` — same 6 sheets · 7 countries · 9 currencies.
 
 ---
 
@@ -60,7 +88,7 @@ Enter your gross salary and just six spending categories, and this single-file H
 | --- | --- | --- |
 | 📝 Year-end tax check guide (Tistory blog, **Korean**) | 5–6 deductions, what to prepare, key dates | https://notion55111.tistory.com/14 |
 | 🆓 Free side-hustle tax calculator & checklist (`$0+`) | 1-sheet Excel + 1-page PDF checklist | [Gumroad](https://ghkdgk.gumroad.com/l/freelancer-tax-calculator) · [Payhip](https://payhip.com/b/34TwR) |
-| 💼 **2027 Tax & Expense Dashboard Excel** (5 sheets + PDF guide) — **Launch Price $10** (list $19) | Income, expenses, P&L and tax tallied automatically, for year-round tracking | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
+| 💼 **2027 Tax & Expense Dashboard Excel** — v2 · **6 sheets · 7 countries · 9 currencies** + AI-Agent Ready pack (2-page Quickstart + `AI_AGENT_GUIDE.md/.pdf` + `workbook_schema.json` + `tax-dashboard-bookkeeping-v2.skill` + in-workbook User Guide) — **Launch Price $10** (regular $19) | Income, expenses, P&L and tax tallied automatically, for year-round tracking | [Gumroad](https://ghkdgk.gumroad.com/l/solopreneur-tax-dashboard) · [Payhip](https://payhip.com/b/YlCsZ) · [Ko-fi](https://ko-fi.com/s/cd97964ace) |
 | 📦 3-in-1 bundle — **2027 Solo Complete Bundle ($17)** | Dashboard + companion products in one bundle | [Gumroad](https://ghkdgk.gumroad.com/l/2027-solo-complete-bundle) |
 
 ## ⚠️ Disclaimer
