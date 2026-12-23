@@ -1,0 +1,1643 @@
+{
+  "workbook": "2027_1인사업자_수익지출세금_대시보드_v2_KR.xlsx",
+  "sha256": "ab83b4632c0895e5238a1bd84295a817923c58d731e446f185f8f74b04524709",
+  "sheets_order": [
+    "대시보드",
+    "수입입력",
+    "지출경비",
+    "월별손익_세금",
+    "국가별세율",
+    "사용가이드"
+  ],
+  "defined_names": [],
+  "sheets": {
+    "대시보드": {
+      "dims": "A1:L41",
+      "max_row": 41,
+      "max_col": 12,
+      "freeze_panes": null,
+      "print_area": "'대시보드'!$A$1:$L$42",
+      "page_orientation": "landscape",
+      "sheet_protected": false,
+      "tab_color": "0013294B",
+      "merged_count": 51,
+      "data_validations": [
+        {
+          "sqref": [
+            "C3"
+          ],
+          "type": "list",
+          "formula1": "국가별세율!$B$4:$H$4",
+          "allow_blank": false,
+          "error_title": null,
+          "error": "목록에서 국가를 고르세요.",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "C": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1
+        }
+      },
+      "formula_cells": {
+        "A": {
+          "runs": [
+            [
+              4,
+              5
+            ],
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 4,
+          "first_formula": "=\"총수입 (\"&국가별세율!$B$85&\")\""
+        },
+        "C": {
+          "runs": [
+            [
+              4,
+              5
+            ]
+          ],
+          "count": 2,
+          "first_formula": "=\"플랫폼 수수료 (\"&국가별세율!$B$85&\")\""
+        },
+        "D": {
+          "runs": [
+            [
+              9,
+              12
+            ],
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 6,
+          "first_formula": "='월별손익_세금'!B66"
+        },
+        "E": {
+          "runs": [
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "count": 5,
+          "first_formula": "=\"순수입 (\"&국가별세율!$B$85&\")\""
+        },
+        "F": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=IF(국가별세율!$B$87>0,\"⚠ \"&국가별세율!$B$87&\"건의 수입에 \"&국가별세율!$B$85&\" 환율이 없습니다 (수입입력 E열)\",IF(월별손익_세금!$E$3<>INDEX(국가별세율!$B$7:$H$7,국가별세율!$B$84),\"⚠ 과세연도는 \"&월별손익_세금!$E$3&\"년인데 세율은 \"&INDEX(국가별세율!$B$8:$H$8,국가별세율!$B$84)&\" 기준입니다\",\"과세연도 \"&월별손익_세금!$E$3&\"년 · 세율 기준: \"&INDEX(국가별세율!$B$8:$H$8,국가별세율!$B$84)))"
+        },
+        "G": {
+          "runs": [
+            [
+              4,
+              5
+            ],
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 4,
+          "first_formula": "=\"공제 경비 (\"&국가별세율!$B$85&\")\""
+        },
+        "H": {
+          "runs": [
+            [
+              10,
+              10
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=\"1,000 \"&국가별세율!$B$85&\" 중 세금 \"&ROUND(1000*'월별손익_세금'!B66,0)&\" 적립, \"&ROUND(1000*(1-'월별손익_세금'!B66),0)&\" 사용\""
+        },
+        "I": {
+          "runs": [
+            [
+              4,
+              5
+            ]
+          ],
+          "count": 2,
+          "first_formula": "=\"순이익 (\"&국가별세율!$B$85&\")\""
+        },
+        "J": {
+          "runs": [
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 2,
+          "first_formula": "='월별손익_세금'!H45"
+        },
+        "K": {
+          "runs": [
+            [
+              4,
+              5
+            ]
+          ],
+          "count": 2,
+          "first_formula": "=\"추정 세금 (\"&국가별세율!$B$85&\")\""
+        }
+      },
+      "charts": [
+        {
+          "type": "BarChart",
+          "title": "월별 매출과 순이익",
+          "series": [
+            {
+              "val": "'월별손익_세금'!$B$5:$B$16",
+              "cat": "'월별손익_세금'!$A$5:$A$16"
+            },
+            {
+              "val": "'월별손익_세금'!$F$5:$F$16",
+              "cat": "'월별손익_세금'!$A$5:$A$16"
+            }
+          ]
+        },
+        {
+          "type": "PieChart",
+          "title": "플랫폼별 수입 비중",
+          "series": [
+            {
+              "val": "'월별손익_세금'!$B$23:$B$28",
+              "cat": "'월별손익_세금'!$E$23:$E$28"
+            }
+          ]
+        }
+      ],
+      "header_rows": {
+        "1": {
+          "A": "2027 1인사업자 — 수익·지출·세금 대시보드"
+        },
+        "8": {
+          "A": "분기별 세금 적립"
+        },
+        "32": {
+          "A": "분기별 추정 세금 — 얼마를 언제까지"
+        },
+        "37": {
+          "A": "지금 할 일"
+        }
+      }
+    },
+    "수입입력": {
+      "dims": "A1:K203",
+      "max_row": 203,
+      "max_col": 11,
+      "freeze_panes": "A4",
+      "print_area": "'수입입력'!$A$1:$K$18",
+      "page_orientation": "landscape",
+      "sheet_protected": true,
+      "tab_color": "001B8A7A",
+      "merged_count": 2,
+      "data_validations": [
+        {
+          "sqref": [
+            "B4:B203"
+          ],
+          "type": "list",
+          "formula1": "\"Upwork,크몽,유튜브·애드센스,Gumroad,직접계약,기타\"",
+          "allow_blank": true,
+          "error_title": "플랫폼",
+          "error": "목록에서 플랫폼을 고르세요 (새 플랫폼은 월별손익_세금 시트에서 추가).",
+          "prompt_title": "플랫폼",
+          "prompt": "Upwork / 크몽 / 유튜브·애드센스 / Gumroad / 직접계약 / 기타"
+        },
+        {
+          "sqref": [
+            "C4:C203"
+          ],
+          "type": "list",
+          "formula1": "\"USD,EUR,GBP,CAD,KRW,AUD,NZD,SGD,JPY\"",
+          "allow_blank": true,
+          "error_title": "통화",
+          "error": "목록에서 통화를 고르세요.",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "A": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "B": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "C": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "D": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "E": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "J": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "K": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        }
+      },
+      "formula_cells": {
+        "E": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=\"환율 (→\"&국가별세율!$B$85&\")\""
+        },
+        "F": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"총수입 (\"&국가별세율!$B$85&\")\""
+        },
+        "G": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200,
+          "first_formula": "=IF($D4=\"\",\"\",IFERROR(VLOOKUP($B4,'월별손익_세금'!$A$33:$B$38,2,FALSE),0))"
+        },
+        "H": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"플랫폼 수수료 (\"&국가별세율!$B$85&\")\""
+        },
+        "I": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"실수령액 (\"&국가별세율!$B$85&\")\""
+        }
+      },
+      "charts": [],
+      "header_rows": {
+        "1": {
+          "A": "수입입력 — 샘플 입금 15건이 들어 있습니다 (시작 전에 A4:E18, J4:K18 값을 지우세요)"
+        },
+        "3": {
+          "A": "날짜",
+          "B": "플랫폼",
+          "C": "통화",
+          "D": "받은 금액",
+          "E": "=\"환율 (→\"&국가별세율!$B$85&\")\"",
+          "F": "=\"총수입 (\"&국가별세율!$B$85&\")\"",
+          "G": "수수료율",
+          "H": "=\"플랫폼 수수료 (\"&국가별세율!$B$85&\")\"",
+          "I": "=\"실수령액 (\"&국가별세율!$B$85&\")\"",
+          "J": "거래처 / 프로젝트",
+          "K": "메모"
+        }
+      }
+    },
+    "지출경비": {
+      "dims": "A1:I203",
+      "max_row": 203,
+      "max_col": 9,
+      "freeze_panes": "A4",
+      "print_area": "'지출경비'!$A$1:$I$17",
+      "page_orientation": "landscape",
+      "sheet_protected": true,
+      "tab_color": "001B8A7A",
+      "merged_count": 2,
+      "data_validations": [
+        {
+          "sqref": [
+            "B4:B203"
+          ],
+          "type": "list",
+          "formula1": "\"소프트웨어·구독,장비·하드웨어,홈오피스,인터넷·휴대폰,광고·마케팅,전문가 서비스,교육·도서,출장·교통,결제·은행 수수료,기타\"",
+          "allow_blank": true,
+          "error_title": "분류",
+          "error": "목록에서 분류를 고르세요.",
+          "prompt_title": null,
+          "prompt": null
+        },
+        {
+          "sqref": [
+            "F4:F203"
+          ],
+          "type": "list",
+          "formula1": "\"예,아니오\"",
+          "allow_blank": true,
+          "error_title": "공제 여부",
+          "error": "예 또는 아니오를 고르세요.",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "A": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "B": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "C": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "D": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "E": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "F": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "H": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "I": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        }
+      },
+      "formula_cells": {
+        "D": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=\"금액 (\"&국가별세율!$B$85&\")\""
+        },
+        "G": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"공제 금액 (\"&국가별세율!$B$85&\")\""
+        }
+      },
+      "charts": [],
+      "header_rows": {
+        "1": {
+          "A": "지출경비 — 샘플 14건이 들어 있습니다 (시작 전에 A4:F17, H4:I17 값을 지우세요)"
+        },
+        "3": {
+          "A": "날짜",
+          "B": "분류",
+          "C": "거래처 / 내용",
+          "D": "=\"금액 (\"&국가별세율!$B$85&\")\"",
+          "E": "공제 비율",
+          "F": "세금 공제 여부",
+          "G": "=\"공제 금액 (\"&국가별세율!$B$85&\")\"",
+          "H": "증빙",
+          "I": "메모"
+        }
+      }
+    },
+    "월별손익_세금": {
+      "dims": "A1:H91",
+      "max_row": 91,
+      "max_col": 8,
+      "freeze_panes": null,
+      "print_area": "'월별손익_세금'!$A$1:$H$91",
+      "page_orientation": "portrait",
+      "sheet_protected": false,
+      "tab_color": "002F5D8A",
+      "merged_count": 58,
+      "data_validations": [
+        {
+          "sqref": [
+            "B70"
+          ],
+          "type": "list",
+          "formula1": "\"단독 신고,부부 합산 신고\"",
+          "allow_blank": false,
+          "error_title": "신고 유형",
+          "error": "단독 신고 또는 부부 합산 신고를 고르세요.",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "B": {
+          "runs": [
+            [
+              33,
+              38
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              73,
+              74
+            ],
+            [
+              78,
+              84
+            ],
+            [
+              89,
+              91
+            ]
+          ],
+          "count": 19
+        },
+        "C": {
+          "runs": [
+            [
+              78,
+              84
+            ]
+          ],
+          "count": 7
+        },
+        "E": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1
+        }
+      },
+      "formula_cells": {
+        "A": {
+          "runs": [
+            [
+              5,
+              16
+            ],
+            [
+              56,
+              56
+            ],
+            [
+              58,
+              58
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              62,
+              63
+            ],
+            [
+              86,
+              86
+            ]
+          ],
+          "count": 18,
+          "first_formula": "=CHOOSE(MOD(국가별세율!$B$86+-1,12)+1,\"1월\",\"2월\",\"3월\",\"4월\",\"5월\",\"6월\",\"7월\",\"8월\",\"9월\",\"10월\",\"11월\",\"12월\")"
+        },
+        "B": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              22,
+              29
+            ],
+            [
+              42,
+              45
+            ],
+            [
+              50,
+              67
+            ],
+            [
+              71,
+              71
+            ]
+          ],
+          "count": 44,
+          "first_formula": "=SUMIFS(수입입력!$F$4:$F$203,수입입력!$A$4:$A$203,\">=\"&DATE($E$3,국가별세율!$B$86+0,1),수입입력!$A$4:$A$203,\"<\"&DATE($E$3,국가별세율!$B$86+1,1))"
+        },
+        "C": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 25,
+          "first_formula": "=SUMIFS(수입입력!$H$4:$H$203,수입입력!$A$4:$A$203,\">=\"&DATE($E$3,국가별세율!$B$86+0,1),수입입력!$A$4:$A$203,\"<\"&DATE($E$3,국가별세율!$B$86+1,1))"
+        },
+        "D": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 25,
+          "first_formula": "=SUMIFS(수입입력!$I$4:$I$203,수입입력!$A$4:$A$203,\">=\"&DATE($E$3,국가별세율!$B$86+0,1),수입입력!$A$4:$A$203,\"<\"&DATE($E$3,국가별세율!$B$86+1,1))"
+        },
+        "E": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              23,
+              28
+            ],
+            [
+              42,
+              46
+            ],
+            [
+              78,
+              84
+            ]
+          ],
+          "count": 31,
+          "first_formula": "=SUMIFS(지출경비!$G$4:$G$203,지출경비!$A$4:$A$203,\">=\"&DATE($E$3,국가별세율!$B$86+0,1),지출경비!$A$4:$A$203,\"<\"&DATE($E$3,국가별세율!$B$86+1,1))"
+        },
+        "F": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              42,
+              46
+            ],
+            [
+              78,
+              84
+            ]
+          ],
+          "count": 25,
+          "first_formula": "=D5-E5"
+        },
+        "G": {
+          "runs": [
+            [
+              5,
+              16
+            ],
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 17,
+          "first_formula": "=SUM($F$5:F5)"
+        },
+        "H": {
+          "runs": [
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 5,
+          "first_formula": "=ROUND(G42,2)"
+        }
+      },
+      "charts": [],
+      "header_rows": {
+        "1": {
+          "A": "월별 손익 · 분기별 세금 적립"
+        },
+        "4": {
+          "A": "월",
+          "B": "총수입",
+          "C": "플랫폼 수수료",
+          "D": "순수입",
+          "E": "경비",
+          "F": "순이익",
+          "G": "누적 순이익"
+        },
+        "40": {
+          "A": "분기별 추정 세금 시뮬레이터"
+        },
+        "41": {
+          "A": "분기",
+          "B": "납부 기한",
+          "C": "매출",
+          "D": "경비",
+          "E": "순이익",
+          "F": "누적 매출",
+          "G": "적립 목표",
+          "H": "이번 분기 적립 / 납부"
+        },
+        "49": {
+          "A": "연간 세금 추정 (계획용 추정치 — 세무 자문 아님)"
+        }
+      }
+    },
+    "국가별세율": {
+      "dims": "A1:H87",
+      "max_row": 87,
+      "max_col": 8,
+      "freeze_panes": "B5",
+      "print_area": null,
+      "page_orientation": "landscape",
+      "sheet_protected": false,
+      "tab_color": null,
+      "merged_count": 8,
+      "data_validations": [],
+      "yellow_cells": {
+        "B": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "count": 3
+        },
+        "C": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 33
+        },
+        "D": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              16,
+              19
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 35
+        },
+        "E": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              19
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 37
+        },
+        "F": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              21,
+              23
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 30
+        },
+        "G": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 29
+        },
+        "H": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 31
+        }
+      },
+      "formula_cells": {
+        "B": {
+          "runs": [
+            [
+              11,
+              11
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              57,
+              64
+            ],
+            [
+              66,
+              68
+            ],
+            [
+              76,
+              79
+            ],
+            [
+              84,
+              87
+            ]
+          ],
+          "count": 41,
+          "first_formula": "='월별손익_세금'!$B$89-B14"
+        },
+        "C": {
+          "runs": [
+            [
+              57,
+              61
+            ],
+            [
+              63,
+              68
+            ],
+            [
+              79,
+              79
+            ]
+          ],
+          "count": 12,
+          "first_formula": "=MAX(0,'월별손익_세금'!$B$54)"
+        },
+        "D": {
+          "runs": [
+            [
+              57,
+              58
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              63,
+              64
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              78,
+              79
+            ]
+          ],
+          "count": 10,
+          "first_formula": "=MAX(0,'월별손익_세금'!$B$54)"
+        },
+        "E": {
+          "runs": [
+            [
+              57,
+              60
+            ],
+            [
+              63,
+              68
+            ],
+            [
+              76,
+              79
+            ]
+          ],
+          "count": 14,
+          "first_formula": "=MAX(0,'월별손익_세금'!$B$54)"
+        },
+        "F": {
+          "runs": [
+            [
+              57,
+              57
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              63,
+              68
+            ],
+            [
+              76,
+              79
+            ]
+          ],
+          "count": 12,
+          "first_formula": "=MAX(0,'월별손익_세금'!$B$54)"
+        },
+        "G": {
+          "runs": [
+            [
+              57,
+              58
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              63,
+              64
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              77,
+              79
+            ]
+          ],
+          "count": 10,
+          "first_formula": "=MAX(0,'월별손익_세금'!$B$54)"
+        },
+        "H": {
+          "runs": [
+            [
+              57,
+              61
+            ],
+            [
+              63,
+              64
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              79,
+              79
+            ]
+          ],
+          "count": 10,
+          "first_formula": "=MAX(0,'월별손익_세금'!$B$54)"
+        }
+      },
+      "charts": [],
+      "header_rows": {
+        "1": {
+          "A": "국가별 세율 규칙 — 대시보드의 국가(대시보드!C3)를 바꾸면 이 시트가 나머지를 계산합니다"
+        },
+        "4": {
+          "A": "국가",
+          "B": "United States",
+          "C": "South Korea (대한민국)",
+          "D": "United Kingdom",
+          "E": "Canada",
+          "F": "Australia",
+          "G": "New Zealand",
+          "H": "Singapore"
+        },
+        "83": {
+          "A": "선택한 국가 (모든 시트가 참조)"
+        }
+      }
+    },
+    "사용가이드": {
+      "dims": "A1:H49",
+      "max_row": 49,
+      "max_col": 8,
+      "freeze_panes": null,
+      "print_area": "'사용가이드'!$A$1:$H$49",
+      "page_orientation": "portrait",
+      "sheet_protected": false,
+      "tab_color": "008C8C8C",
+      "merged_count": 41,
+      "data_validations": [],
+      "yellow_cells": {},
+      "formula_cells": {},
+      "charts": [],
+      "header_rows": {
+        "1": {
+          "A": "사용가이드 — 5분 만에 시작하기"
+        }
+      }
+    }
+  },
+  "monthly_key_cells": {
+    "E3": {
+      "value": 2027,
+      "number_format": "0"
+    },
+    "B70": {
+      "value": "단독 신고",
+      "number_format": "General"
+    },
+    "B73": {
+      "value": 16600,
+      "number_format": "#,##0"
+    },
+    "B74": {
+      "value": 33200,
+      "number_format": "#,##0"
+    },
+    "B89": {
+      "value": 0.153,
+      "number_format": "0.0%"
+    },
+    "B90": {
+      "value": 0.2,
+      "number_format": "0.0%"
+    },
+    "B91": {
+      "value": 0.05,
+      "number_format": "0.0%"
+    },
+    "B33": {
+      "value": 0.1,
+      "number_format": "0.0%"
+    },
+    "B34": {
+      "value": 0.2,
+      "number_format": "0.0%"
+    },
+    "B35": {
+      "value": 0,
+      "number_format": "0.0%"
+    },
+    "B36": {
+      "value": 0.1,
+      "number_format": "0.0%"
+    },
+    "B37": {
+      "value": 0,
+      "number_format": "0.0%"
+    },
+    "B38": {
+      "value": 0.03,
+      "number_format": "0.0%"
+    },
+    "B42": {
+      "value": "=INDEX(국가별세율!$B$76:$H$76,국가별세율!$B$84)",
+      "number_format": "General"
+    },
+    "B43": {
+      "value": "=INDEX(국가별세율!$B$77:$H$77,국가별세율!$B$84)",
+      "number_format": "General"
+    },
+    "B44": {
+      "value": "=INDEX(국가별세율!$B$78:$H$78,국가별세율!$B$84)",
+      "number_format": "General"
+    },
+    "B45": {
+      "value": "=INDEX(국가별세율!$B$79:$H$79,국가별세율!$B$84)",
+      "number_format": "General"
+    }
+  },
+  "brackets": [
+    {
+      "row": 78,
+      "label": "1구간",
+      "single_up_to": 12800,
+      "mfj_up_to": 25600,
+      "rate": 0.1
+    },
+    {
+      "row": 79,
+      "label": "2구간",
+      "single_up_to": 52025,
+      "mfj_up_to": 104050,
+      "rate": 0.12
+    },
+    {
+      "row": 80,
+      "label": "3구간",
+      "single_up_to": 109125,
+      "mfj_up_to": 218250,
+      "rate": 0.22
+    },
+    {
+      "row": 81,
+      "label": "4구간",
+      "single_up_to": 208325,
+      "mfj_up_to": 416650,
+      "rate": 0.24
+    },
+    {
+      "row": 82,
+      "label": "5구간",
+      "single_up_to": 264550,
+      "mfj_up_to": 529100,
+      "rate": 0.32
+    },
+    {
+      "row": 83,
+      "label": "6구간",
+      "single_up_to": 661375,
+      "mfj_up_to": 793650,
+      "rate": 0.35
+    },
+    {
+      "row": 84,
+      "label": "최고 구간",
+      "single_up_to": 999999999,
+      "mfj_up_to": 999999999,
+      "rate": 0.37
+    }
+  ],
+  "income_samples": [
+    {
+      "row": 4,
+      "date": "2027-01-12",
+      "platform": "Upwork",
+      "currency": "USD",
+      "gross": 2400,
+      "fx": 1385,
+      "client": "Acme SaaS",
+      "notes": "온보딩 카피, 마일스톤 2건"
+    },
+    {
+      "row": 5,
+      "date": "2027-01-25",
+      "platform": "크몽",
+      "currency": "KRW",
+      "gross": 1200000,
+      "fx": 1,
+      "client": "브랜드 로고 디자인",
+      "notes": "크몽 주문 2027-0101"
+    },
+    {
+      "row": 6,
+      "date": "2027-02-05",
+      "platform": "유튜브·애드센스",
+      "currency": "KRW",
+      "gross": 850000,
+      "fx": 1,
+      "client": "유튜브 채널 수익",
+      "notes": "1월분 애드센스 정산"
+    },
+    {
+      "row": 7,
+      "date": "2027-02-18",
+      "platform": "직접계약",
+      "currency": "KRW",
+      "gross": 4500000,
+      "fx": 1,
+      "client": "한빛상사",
+      "notes": "브랜드 가이드 제작 (세금계산서 발행)"
+    },
+    {
+      "row": 8,
+      "date": "2027-02-26",
+      "platform": "크몽",
+      "currency": "KRW",
+      "gross": 680000,
+      "fx": 1,
+      "client": "엑셀 자동화 템플릿",
+      "notes": "크몽 주문 2027-0214"
+    },
+    {
+      "row": 9,
+      "date": "2027-03-15",
+      "platform": "Upwork",
+      "currency": "USD",
+      "gross": 3200,
+      "fx": 1385,
+      "client": "Northwind Labs",
+      "notes": "랜딩 페이지 스프린트"
+    },
+    {
+      "row": 10,
+      "date": "2027-03-28",
+      "platform": "Gumroad",
+      "currency": "USD",
+      "gross": 420,
+      "fx": 1385,
+      "client": "Storefront",
+      "notes": "플래너·프롬프트 팩 판매"
+    },
+    {
+      "row": 11,
+      "date": "2027-04-14",
+      "platform": "직접계약",
+      "currency": "KRW",
+      "gross": 6000000,
+      "fx": 1,
+      "client": "서울기획",
+      "notes": "4월 리테이너"
+    },
+    {
+      "row": 12,
+      "date": "2027-05-10",
+      "platform": "유튜브·애드센스",
+      "currency": "KRW",
+      "gross": 1120000,
+      "fx": 1,
+      "client": "유튜브 채널 수익",
+      "notes": "4월분 애드센스 정산"
+    },
+    {
+      "row": 13,
+      "date": "2027-05-21",
+      "platform": "크몽",
+      "currency": "KRW",
+      "gross": 1500000,
+      "fx": 1,
+      "client": "상세페이지 카피",
+      "notes": "크몽 주문 2027-0512"
+    },
+    {
+      "row": 14,
+      "date": "2027-06-11",
+      "platform": "Upwork",
+      "currency": "USD",
+      "gross": 1150,
+      "fx": 1385,
+      "client": "Lumen Analytics",
+      "notes": "데이터 정리 + 번역"
+    },
+    {
+      "row": 15,
+      "date": "2027-07-02",
+      "platform": "직접계약",
+      "currency": "KRW",
+      "gross": 5500000,
+      "fx": 1,
+      "client": "서울기획",
+      "notes": "7월 리테이너"
+    },
+    {
+      "row": 16,
+      "date": "2027-08-19",
+      "platform": "크몽",
+      "currency": "KRW",
+      "gross": 2300000,
+      "fx": 1,
+      "client": "노션 템플릿 제작",
+      "notes": "크몽 주문 2027-0803"
+    },
+    {
+      "row": 17,
+      "date": "2027-09-08",
+      "platform": "유튜브·애드센스",
+      "currency": "KRW",
+      "gross": 940000,
+      "fx": 1,
+      "client": "유튜브 채널 수익",
+      "notes": "8월분 애드센스 정산"
+    },
+    {
+      "row": 18,
+      "date": "2027-11-27",
+      "platform": "Gumroad",
+      "currency": "USD",
+      "gross": 1240,
+      "fx": 1385,
+      "client": "Storefront",
+      "notes": "블랙프라이데이 번들"
+    }
+  ],
+  "expense_samples": [
+    {
+      "row": 4,
+      "date": "2027-01-05",
+      "category": "소프트웨어·구독",
+      "vendor": "Adobe Creative Cloud",
+      "amount": 66000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "카드 4417",
+      "notes": "월 구독"
+    },
+    {
+      "row": 5,
+      "date": "2027-01-18",
+      "category": "장비·하드웨어",
+      "vendor": "로지텍 MX Keys 키보드",
+      "amount": 159000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "세금계산서 88214",
+      "notes": "100만 원 미만 — 즉시 비용 처리"
+    },
+    {
+      "row": 6,
+      "date": "2027-02-03",
+      "category": "전문가 서비스",
+      "vendor": "세무사 — 4분기 결산 자문",
+      "amount": 330000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "세금계산서 2027-33",
+      "notes": "기장 + 종합소득세 상담"
+    },
+    {
+      "row": 7,
+      "date": "2027-02-28",
+      "category": "홈오피스",
+      "vendor": "홈오피스 — 1분기",
+      "amount": 900000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "임대차계약서 + 관리비",
+      "notes": "전용 방 (업무 사용 100%)"
+    },
+    {
+      "row": 8,
+      "date": "2027-03-02",
+      "category": "인터넷·휴대폰",
+      "vendor": "업무용 인터넷 (연간)",
+      "amount": 660000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "통신사 명세서",
+      "notes": "사업자 회선"
+    },
+    {
+      "row": 9,
+      "date": "2027-04-07",
+      "category": "광고·마케팅",
+      "vendor": "메타 광고 — 신제품 출시",
+      "amount": 300000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "광고 영수증",
+      "notes": "테스트 캠페인"
+    },
+    {
+      "row": 10,
+      "date": "2027-05-12",
+      "category": "교육·도서",
+      "vendor": "온라인 강의 — 세금·가격 책정",
+      "amount": 220000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "카드 4417",
+      "notes": "실무 역량 유지"
+    },
+    {
+      "row": 11,
+      "date": "2027-06-20",
+      "category": "소프트웨어·구독",
+      "vendor": "노션 + 피그마 (연간)",
+      "amount": 360000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "세금계산서",
+      "notes": "업무용 워크스페이스"
+    },
+    {
+      "row": 12,
+      "date": "2027-07-15",
+      "category": "출장·교통",
+      "vendor": "고객사 방문 — KTX + 숙박",
+      "amount": 285000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "승차권, 호텔 영수증",
+      "notes": "업무 목적 기재"
+    },
+    {
+      "row": 13,
+      "date": "2027-07-31",
+      "category": "홈오피스",
+      "vendor": "홈오피스 — 2분기",
+      "amount": 900000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "임대차계약서 + 관리비",
+      "notes": "전용 방 (업무 사용 100%)"
+    },
+    {
+      "row": 14,
+      "date": "2027-09-30",
+      "category": "결제·은행 수수료",
+      "vendor": "해외 송금 수수료 (Wise)",
+      "amount": 48000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "거래 명세서",
+      "notes": "해외 결제 수수료"
+    },
+    {
+      "row": 15,
+      "date": "2027-10-12",
+      "category": "장비·하드웨어",
+      "vendor": "27인치 모니터",
+      "amount": 449000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "세금계산서 91007",
+      "notes": "100만 원 미만 — 즉시 비용 처리"
+    },
+    {
+      "row": 16,
+      "date": "2027-10-31",
+      "category": "홈오피스",
+      "vendor": "홈오피스 — 3분기",
+      "amount": 900000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "임대차계약서 + 관리비",
+      "notes": "전용 방 (업무 사용 100%)"
+    },
+    {
+      "row": 17,
+      "date": "2027-11-30",
+      "category": "홈오피스",
+      "vendor": "홈오피스 — 4분기",
+      "amount": 900000,
+      "deductible_pct": 1,
+      "tax_deductible": "예",
+      "receipt": "임대차계약서 + 관리비",
+      "notes": "전용 방 (업무 사용 100%)"
+    }
+  ],
+  "totals": {
+    "sheets": 6,
+    "data_validations": 6,
+    "formula_cells": 1334,
+    "yellow_cells": 3226,
+    "charts": 2
+  }
+}

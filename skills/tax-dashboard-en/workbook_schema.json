@@ -1,0 +1,2140 @@
+{
+  "workbook": "2027_Solopreneur_Profit_Expense_Tax_Dashboard_v2.xlsx",
+  "sha256": "e108cfd2f3b48015b2073caf0cb47c8e3b8872d7dc413bbfe88a72dadc9b2be6",
+  "sheets_order": [
+    "Dashboard",
+    "Income_Log",
+    "Expenses",
+    "Monthly_PL_Tax",
+    "Country_Tax",
+    "User_Guide"
+  ],
+  "defined_names": [],
+  "sheets": {
+    "Dashboard": {
+      "dims": "A1:L41",
+      "max_row": 41,
+      "max_col": 12,
+      "freeze_panes": null,
+      "print_area": "'Dashboard'!$A$1:$L$42",
+      "page_orientation": "landscape",
+      "sheet_protected": false,
+      "tab_color": "0013294B",
+      "merged_count": 51,
+      "data_validations": [
+        {
+          "sqref": [
+            "C3"
+          ],
+          "type": "list",
+          "formula1": "Country_Tax!$B$4:$H$4",
+          "allow_blank": false,
+          "error_title": null,
+          "error": "Pick a country from the list.",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "C": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1
+        }
+      },
+      "formula_cells": {
+        "A": {
+          "runs": [
+            [
+              4,
+              5
+            ],
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 4,
+          "first_formula": "=\"Gross revenue (\"&Country_Tax!$B$85&\")\""
+        },
+        "C": {
+          "runs": [
+            [
+              4,
+              5
+            ]
+          ],
+          "count": 2,
+          "first_formula": "=\"Platform fees (\"&Country_Tax!$B$85&\")\""
+        },
+        "D": {
+          "runs": [
+            [
+              9,
+              12
+            ],
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 6,
+          "first_formula": "='Monthly_PL_Tax'!B66"
+        },
+        "E": {
+          "runs": [
+            [
+              4,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              11,
+              12
+            ]
+          ],
+          "count": 5,
+          "first_formula": "=\"Net revenue (\"&Country_Tax!$B$85&\")\""
+        },
+        "F": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=IF(Country_Tax!$B$87>0,\"⚠ \"&Country_Tax!$B$87&\" income rows need an FX rate to \"&Country_Tax!$B$85&\" (Income_Log column E)\",IF(Monthly_PL_Tax!$E$3<>INDEX(Country_Tax!$B$7:$H$7,Country_Tax!$B$84),\"⚠ Tax year is \"&Monthly_PL_Tax!$E$3&\" but the rates are for \"&INDEX(Country_Tax!$B$8:$H$8,Country_Tax!$B$84),\"Tax year \"&Monthly_PL_Tax!$E$3&\" · rates: \"&INDEX(Country_Tax!$B$8:$H$8,Country_Tax!$B$84)))"
+        },
+        "G": {
+          "runs": [
+            [
+              4,
+              5
+            ],
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 4,
+          "first_formula": "=\"Deductible expenses (\"&Country_Tax!$B$85&\")\""
+        },
+        "H": {
+          "runs": [
+            [
+              10,
+              10
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=\"Of every 1,000 \"&Country_Tax!$B$85&\": set aside \"&ROUND(1000*Monthly_PL_Tax!B66,0)&\", keep \"&ROUND(1000*(1-Monthly_PL_Tax!B66),0)"
+        },
+        "I": {
+          "runs": [
+            [
+              4,
+              5
+            ]
+          ],
+          "count": 2,
+          "first_formula": "=\"Net profit (\"&Country_Tax!$B$85&\")\""
+        },
+        "J": {
+          "runs": [
+            [
+              34,
+              35
+            ]
+          ],
+          "count": 2,
+          "first_formula": "='Monthly_PL_Tax'!H45"
+        },
+        "K": {
+          "runs": [
+            [
+              4,
+              5
+            ]
+          ],
+          "count": 2,
+          "first_formula": "=\"Estimated tax (\"&Country_Tax!$B$85&\")\""
+        }
+      },
+      "charts": [
+        {
+          "type": "BarChart",
+          "series": [
+            {
+              "val": "'Monthly_PL_Tax'!$B$5:$B$16",
+              "cat": "'Monthly_PL_Tax'!$A$5:$A$16"
+            },
+            {
+              "val": "'Monthly_PL_Tax'!$F$5:$F$16",
+              "cat": "'Monthly_PL_Tax'!$A$5:$A$16"
+            }
+          ]
+        },
+        {
+          "type": "PieChart",
+          "series": [
+            {
+              "val": "'Monthly_PL_Tax'!$B$23:$B$28",
+              "cat": "'Monthly_PL_Tax'!$E$23:$E$28"
+            }
+          ]
+        }
+      ],
+      "protection_summary": {
+        "sheet_protected": false,
+        "password_set": false,
+        "locked_cells": 492,
+        "unlocked_cells": 0,
+        "formula_cells_locked": 29,
+        "formula_cells_unlocked": 0,
+        "yellow_cells_locked": 1,
+        "yellow_cells_unlocked": 0,
+        "unlocked_cells_by_col": {},
+        "unlocked_formula_cells_by_col": {},
+        "locked_yellow_cells_by_col": {
+          "C": {
+            "runs": [
+              [
+                3,
+                3
+              ]
+            ],
+            "count": 1
+          }
+        }
+      },
+      "header_rows": {
+        "1": {
+          "A": "2027 Solopreneur — Profit, Expense & Tax Dashboard"
+        },
+        "8": {
+          "A": "Quarterly tax reserve"
+        },
+        "32": {
+          "A": "Quarterly estimated tax — what to pay and when"
+        },
+        "37": {
+          "A": "Do this now"
+        }
+      }
+    },
+    "Income_Log": {
+      "dims": "A1:K203",
+      "max_row": 203,
+      "max_col": 11,
+      "freeze_panes": "A4",
+      "print_area": "'Income_Log'!$A$1:$K$18",
+      "page_orientation": "landscape",
+      "sheet_protected": true,
+      "tab_color": "001B8A7A",
+      "merged_count": 2,
+      "data_validations": [
+        {
+          "sqref": [
+            "B4:B203"
+          ],
+          "type": "list",
+          "formula1": "\"Upwork,Fiverr,Gumroad,Payhip,Direct Client,Other\"",
+          "allow_blank": true,
+          "error_title": "Platform",
+          "error": "Pick a platform from the list (add new ones on the Monthly_PL_Tax sheet).",
+          "prompt_title": "Platform",
+          "prompt": "Upwork / Fiverr / Gumroad / Payhip / Direct Client / Other"
+        },
+        {
+          "sqref": [
+            "C4:C203"
+          ],
+          "type": "list",
+          "formula1": "\"USD,EUR,GBP,CAD,KRW,AUD,NZD,SGD,JPY\"",
+          "allow_blank": true,
+          "error_title": "Currency",
+          "error": "Pick a currency from the list.",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "A": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "B": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "C": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "D": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "E": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "J": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "K": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        }
+      },
+      "formula_cells": {
+        "E": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=\"FX Rate to \"&Country_Tax!$B$85"
+        },
+        "F": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"Gross (\"&Country_Tax!$B$85&\")\""
+        },
+        "G": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200,
+          "first_formula": "=IF($D4=\"\",\"\",IFERROR(VLOOKUP($B4,'Monthly_PL_Tax'!$A$33:$B$38,2,FALSE),0))"
+        },
+        "H": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"Platform Fee (\"&Country_Tax!$B$85&\")\""
+        },
+        "I": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"Net Received (\"&Country_Tax!$B$85&\")\""
+        }
+      },
+      "charts": [],
+      "protection_summary": {
+        "sheet_protected": true,
+        "password_set": false,
+        "locked_cells": 833,
+        "unlocked_cells": 1400,
+        "formula_cells_locked": 804,
+        "formula_cells_unlocked": 0,
+        "yellow_cells_locked": 0,
+        "yellow_cells_unlocked": 1400,
+        "unlocked_cells_by_col": {
+          "A": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "B": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "C": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "D": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "E": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "J": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "K": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          }
+        },
+        "unlocked_formula_cells_by_col": {},
+        "locked_yellow_cells_by_col": {}
+      },
+      "header_rows": {
+        "1": {
+          "A": "Income Log  —  15 sample payments included (clear A4:E18 and J4:K18 before you start)"
+        },
+        "3": {
+          "A": "Date",
+          "B": "Platform",
+          "C": "Currency",
+          "D": "Gross Amount",
+          "E": "=\"FX Rate to \"&Country_Tax!$B$85",
+          "F": "=\"Gross (\"&Country_Tax!$B$85&\")\"",
+          "G": "Fee Rate",
+          "H": "=\"Platform Fee (\"&Country_Tax!$B$85&\")\"",
+          "I": "=\"Net Received (\"&Country_Tax!$B$85&\")\"",
+          "J": "Client / Project",
+          "K": "Notes"
+        }
+      }
+    },
+    "Expenses": {
+      "dims": "A1:I203",
+      "max_row": 203,
+      "max_col": 9,
+      "freeze_panes": "A4",
+      "print_area": "'Expenses'!$A$1:$I$17",
+      "page_orientation": "landscape",
+      "sheet_protected": true,
+      "tab_color": "001B8A7A",
+      "merged_count": 2,
+      "data_validations": [
+        {
+          "sqref": [
+            "B4:B203"
+          ],
+          "type": "list",
+          "formula1": "\"Software & Subscriptions,Hardware & Equipment,Home Office,Internet & Phone,Marketing & Ads,Professional Services,Education & Books,Travel,Payment & Bank Fees,Other\"",
+          "allow_blank": true,
+          "error_title": "Category",
+          "error": "Pick a category from the list.",
+          "prompt_title": null,
+          "prompt": null
+        },
+        {
+          "sqref": [
+            "F4:F203"
+          ],
+          "type": "list",
+          "formula1": "\"Yes,No\"",
+          "allow_blank": true,
+          "error_title": "Deductible?",
+          "error": "Yes or No",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "A": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "B": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "C": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "D": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "E": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "F": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "H": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        },
+        "I": {
+          "runs": [
+            [
+              4,
+              203
+            ]
+          ],
+          "count": 200
+        }
+      },
+      "formula_cells": {
+        "D": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1,
+          "first_formula": "=\"Amount (\"&Country_Tax!$B$85&\")\""
+        },
+        "G": {
+          "runs": [
+            [
+              3,
+              203
+            ]
+          ],
+          "count": 201,
+          "first_formula": "=\"Deductible Amount (\"&Country_Tax!$B$85&\")\""
+        }
+      },
+      "charts": [],
+      "protection_summary": {
+        "sheet_protected": true,
+        "password_set": false,
+        "locked_cells": 227,
+        "unlocked_cells": 1600,
+        "formula_cells_locked": 202,
+        "formula_cells_unlocked": 0,
+        "yellow_cells_locked": 0,
+        "yellow_cells_unlocked": 1600,
+        "unlocked_cells_by_col": {
+          "A": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "B": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "C": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "D": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "E": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "F": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "H": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          },
+          "I": {
+            "runs": [
+              [
+                4,
+                203
+              ]
+            ],
+            "count": 200
+          }
+        },
+        "unlocked_formula_cells_by_col": {},
+        "locked_yellow_cells_by_col": {}
+      },
+      "header_rows": {
+        "1": {
+          "A": "Expenses  —  14 sample rows (clear A4:F17 and H4:I17, then enter your own)"
+        },
+        "3": {
+          "A": "Date",
+          "B": "Category",
+          "C": "Vendor / Description",
+          "D": "=\"Amount (\"&Country_Tax!$B$85&\")\"",
+          "E": "Deductible %",
+          "F": "Tax Deductible",
+          "G": "=\"Deductible Amount (\"&Country_Tax!$B$85&\")\"",
+          "H": "Receipt",
+          "I": "Notes"
+        }
+      }
+    },
+    "Monthly_PL_Tax": {
+      "dims": "A1:H91",
+      "max_row": 91,
+      "max_col": 8,
+      "freeze_panes": null,
+      "print_area": "'Monthly_PL_Tax'!$A$1:$H$91",
+      "page_orientation": "portrait",
+      "sheet_protected": false,
+      "tab_color": "002F5D8A",
+      "merged_count": 58,
+      "data_validations": [
+        {
+          "sqref": [
+            "B70"
+          ],
+          "type": "list",
+          "formula1": "\"Single,Married Filing Jointly\"",
+          "allow_blank": false,
+          "error_title": "Filing status",
+          "error": "Choose Single or Married Filing Jointly.",
+          "prompt_title": null,
+          "prompt": null
+        }
+      ],
+      "yellow_cells": {
+        "B": {
+          "runs": [
+            [
+              33,
+              38
+            ],
+            [
+              70,
+              70
+            ],
+            [
+              73,
+              74
+            ],
+            [
+              78,
+              84
+            ],
+            [
+              89,
+              91
+            ]
+          ],
+          "count": 19
+        },
+        "C": {
+          "runs": [
+            [
+              78,
+              84
+            ]
+          ],
+          "count": 7
+        },
+        "E": {
+          "runs": [
+            [
+              3,
+              3
+            ]
+          ],
+          "count": 1
+        }
+      },
+      "formula_cells": {
+        "A": {
+          "runs": [
+            [
+              5,
+              16
+            ],
+            [
+              56,
+              56
+            ],
+            [
+              58,
+              58
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              62,
+              63
+            ],
+            [
+              86,
+              86
+            ]
+          ],
+          "count": 18,
+          "first_formula": "=CHOOSE(MOD(Country_Tax!$B$86+-1,12)+1,\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\",\"Jul\",\"Aug\",\"Sep\",\"Oct\",\"Nov\",\"Dec\")"
+        },
+        "B": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              22,
+              29
+            ],
+            [
+              42,
+              45
+            ],
+            [
+              50,
+              67
+            ],
+            [
+              71,
+              71
+            ]
+          ],
+          "count": 44,
+          "first_formula": "=SUMIFS(Income_Log!$F$4:$F$203,Income_Log!$A$4:$A$203,\">=\"&DATE($E$3,Country_Tax!$B$86+0,1),Income_Log!$A$4:$A$203,\"<\"&DATE($E$3,Country_Tax!$B$86+1,1))"
+        },
+        "C": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 25,
+          "first_formula": "=SUMIFS(Income_Log!$H$4:$H$203,Income_Log!$A$4:$A$203,\">=\"&DATE($E$3,Country_Tax!$B$86+0,1),Income_Log!$A$4:$A$203,\"<\"&DATE($E$3,Country_Tax!$B$86+1,1))"
+        },
+        "D": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 25,
+          "first_formula": "=SUMIFS(Income_Log!$I$4:$I$203,Income_Log!$A$4:$A$203,\">=\"&DATE($E$3,Country_Tax!$B$86+0,1),Income_Log!$A$4:$A$203,\"<\"&DATE($E$3,Country_Tax!$B$86+1,1))"
+        },
+        "E": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              23,
+              28
+            ],
+            [
+              42,
+              46
+            ],
+            [
+              78,
+              84
+            ]
+          ],
+          "count": 31,
+          "first_formula": "=SUMIFS(Expenses!$G$4:$G$203,Expenses!$A$4:$A$203,\">=\"&DATE($E$3,Country_Tax!$B$86+0,1),Expenses!$A$4:$A$203,\"<\"&DATE($E$3,Country_Tax!$B$86+1,1))"
+        },
+        "F": {
+          "runs": [
+            [
+              5,
+              17
+            ],
+            [
+              42,
+              46
+            ],
+            [
+              78,
+              84
+            ]
+          ],
+          "count": 25,
+          "first_formula": "=D5-E5"
+        },
+        "G": {
+          "runs": [
+            [
+              5,
+              16
+            ],
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 17,
+          "first_formula": "=SUM($F$5:F5)"
+        },
+        "H": {
+          "runs": [
+            [
+              42,
+              46
+            ]
+          ],
+          "count": 5,
+          "first_formula": "=ROUND(G42,2)"
+        }
+      },
+      "charts": [],
+      "protection_summary": {
+        "sheet_protected": false,
+        "password_set": false,
+        "locked_cells": 728,
+        "unlocked_cells": 0,
+        "formula_cells_locked": 190,
+        "formula_cells_unlocked": 0,
+        "yellow_cells_locked": 27,
+        "yellow_cells_unlocked": 0,
+        "unlocked_cells_by_col": {},
+        "unlocked_formula_cells_by_col": {},
+        "locked_yellow_cells_by_col": {
+          "B": {
+            "runs": [
+              [
+                33,
+                38
+              ],
+              [
+                70,
+                70
+              ],
+              [
+                73,
+                74
+              ],
+              [
+                78,
+                84
+              ],
+              [
+                89,
+                91
+              ]
+            ],
+            "count": 19
+          },
+          "C": {
+            "runs": [
+              [
+                78,
+                84
+              ]
+            ],
+            "count": 7
+          },
+          "E": {
+            "runs": [
+              [
+                3,
+                3
+              ]
+            ],
+            "count": 1
+          }
+        }
+      },
+      "header_rows": {
+        "1": {
+          "A": "Monthly P&L  ·  Quarterly Tax Reserve"
+        },
+        "4": {
+          "A": "Month",
+          "B": "Gross Revenue",
+          "C": "Platform Fees",
+          "D": "Net Revenue",
+          "E": "Expenses",
+          "F": "Net Profit",
+          "G": "Cumulative Net Profit"
+        },
+        "40": {
+          "A": "Quarterly estimated tax simulator"
+        },
+        "41": {
+          "A": "Quarter",
+          "B": "Pay by",
+          "C": "Revenue",
+          "D": "Expenses",
+          "E": "Net profit",
+          "F": "Cumulative revenue",
+          "G": "Reserve target",
+          "H": "Set aside / pay"
+        },
+        "49": {
+          "A": "Annual tax estimate (planning estimate — not tax advice)"
+        }
+      }
+    },
+    "Country_Tax": {
+      "dims": "A1:H87",
+      "max_row": 87,
+      "max_col": 8,
+      "freeze_panes": "B5",
+      "print_area": null,
+      "page_orientation": "landscape",
+      "sheet_protected": false,
+      "tab_color": null,
+      "merged_count": 8,
+      "data_validations": [],
+      "yellow_cells": {
+        "B": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              13,
+              14
+            ]
+          ],
+          "count": 3
+        },
+        "C": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              20,
+              21
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 33
+        },
+        "D": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              16,
+              19
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 35
+        },
+        "E": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              19
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 37
+        },
+        "F": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              21,
+              23
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 30
+        },
+        "G": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 29
+        },
+        "H": {
+          "runs": [
+            [
+              7,
+              7
+            ],
+            [
+              11,
+              13
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              42,
+              54
+            ]
+          ],
+          "count": 31
+        }
+      },
+      "formula_cells": {
+        "B": {
+          "runs": [
+            [
+              11,
+              11
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              21,
+              21
+            ],
+            [
+              27,
+              32
+            ],
+            [
+              42,
+              54
+            ],
+            [
+              57,
+              64
+            ],
+            [
+              66,
+              68
+            ],
+            [
+              76,
+              79
+            ],
+            [
+              84,
+              87
+            ]
+          ],
+          "count": 41,
+          "first_formula": "=Monthly_PL_Tax!$B$89-B14"
+        },
+        "C": {
+          "runs": [
+            [
+              57,
+              61
+            ],
+            [
+              63,
+              68
+            ],
+            [
+              79,
+              79
+            ]
+          ],
+          "count": 12,
+          "first_formula": "=MAX(0,Monthly_PL_Tax!$B$54)"
+        },
+        "D": {
+          "runs": [
+            [
+              57,
+              58
+            ],
+            [
+              60,
+              61
+            ],
+            [
+              63,
+              64
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              78,
+              79
+            ]
+          ],
+          "count": 10,
+          "first_formula": "=MAX(0,Monthly_PL_Tax!$B$54)"
+        },
+        "E": {
+          "runs": [
+            [
+              57,
+              60
+            ],
+            [
+              63,
+              68
+            ],
+            [
+              76,
+              79
+            ]
+          ],
+          "count": 14,
+          "first_formula": "=MAX(0,Monthly_PL_Tax!$B$54)"
+        },
+        "F": {
+          "runs": [
+            [
+              57,
+              57
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              63,
+              68
+            ],
+            [
+              76,
+              79
+            ]
+          ],
+          "count": 12,
+          "first_formula": "=MAX(0,Monthly_PL_Tax!$B$54)"
+        },
+        "G": {
+          "runs": [
+            [
+              57,
+              58
+            ],
+            [
+              60,
+              60
+            ],
+            [
+              63,
+              64
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              77,
+              79
+            ]
+          ],
+          "count": 10,
+          "first_formula": "=MAX(0,Monthly_PL_Tax!$B$54)"
+        },
+        "H": {
+          "runs": [
+            [
+              57,
+              61
+            ],
+            [
+              63,
+              64
+            ],
+            [
+              66,
+              66
+            ],
+            [
+              68,
+              68
+            ],
+            [
+              79,
+              79
+            ]
+          ],
+          "count": 10,
+          "first_formula": "=MAX(0,Monthly_PL_Tax!$B$54)"
+        }
+      },
+      "charts": [],
+      "protection_summary": {
+        "sheet_protected": false,
+        "password_set": false,
+        "locked_cells": 696,
+        "unlocked_cells": 0,
+        "formula_cells_locked": 109,
+        "formula_cells_unlocked": 0,
+        "yellow_cells_locked": 198,
+        "yellow_cells_unlocked": 0,
+        "unlocked_cells_by_col": {},
+        "unlocked_formula_cells_by_col": {},
+        "locked_yellow_cells_by_col": {
+          "B": {
+            "runs": [
+              [
+                7,
+                7
+              ],
+              [
+                13,
+                14
+              ]
+            ],
+            "count": 3
+          },
+          "C": {
+            "runs": [
+              [
+                7,
+                7
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                20,
+                21
+              ],
+              [
+                23,
+                23
+              ],
+              [
+                26,
+                38
+              ],
+              [
+                42,
+                54
+              ]
+            ],
+            "count": 33
+          },
+          "D": {
+            "runs": [
+              [
+                7,
+                7
+              ],
+              [
+                11,
+                14
+              ],
+              [
+                16,
+                19
+              ],
+              [
+                26,
+                38
+              ],
+              [
+                42,
+                54
+              ]
+            ],
+            "count": 35
+          },
+          "E": {
+            "runs": [
+              [
+                7,
+                7
+              ],
+              [
+                11,
+                19
+              ],
+              [
+                21,
+                21
+              ],
+              [
+                26,
+                38
+              ],
+              [
+                42,
+                54
+              ]
+            ],
+            "count": 37
+          },
+          "F": {
+            "runs": [
+              [
+                7,
+                7
+              ],
+              [
+                21,
+                23
+              ],
+              [
+                26,
+                38
+              ],
+              [
+                42,
+                54
+              ]
+            ],
+            "count": 30
+          },
+          "G": {
+            "runs": [
+              [
+                7,
+                7
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                13,
+                13
+              ],
+              [
+                26,
+                38
+              ],
+              [
+                42,
+                54
+              ]
+            ],
+            "count": 29
+          },
+          "H": {
+            "runs": [
+              [
+                7,
+                7
+              ],
+              [
+                11,
+                13
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                26,
+                38
+              ],
+              [
+                42,
+                54
+              ]
+            ],
+            "count": 31
+          }
+        }
+      },
+      "header_rows": {
+        "1": {
+          "A": "Country tax rules — choose the country on the Dashboard (cell C3); this sheet does the rest"
+        },
+        "4": {
+          "A": "Country",
+          "B": "United States",
+          "C": "South Korea (대한민국)",
+          "D": "United Kingdom",
+          "E": "Canada",
+          "F": "Australia",
+          "G": "New Zealand",
+          "H": "Singapore"
+        },
+        "83": {
+          "A": "Selected country (read by every sheet)"
+        }
+      }
+    },
+    "User_Guide": {
+      "dims": "A1:H49",
+      "max_row": 49,
+      "max_col": 8,
+      "freeze_panes": null,
+      "print_area": "'User_Guide'!$A$1:$H$49",
+      "page_orientation": "portrait",
+      "sheet_protected": false,
+      "tab_color": "008C8C8C",
+      "merged_count": 41,
+      "data_validations": [],
+      "yellow_cells": {},
+      "formula_cells": {},
+      "charts": [],
+      "protection_summary": {
+        "sheet_protected": false,
+        "password_set": false,
+        "locked_cells": 392,
+        "unlocked_cells": 0,
+        "formula_cells_locked": 0,
+        "formula_cells_unlocked": 0,
+        "yellow_cells_locked": 0,
+        "yellow_cells_unlocked": 0,
+        "unlocked_cells_by_col": {},
+        "unlocked_formula_cells_by_col": {},
+        "locked_yellow_cells_by_col": {}
+      },
+      "header_rows": {
+        "1": {
+          "A": "User Guide  —  set up in five minutes"
+        }
+      }
+    }
+  },
+  "monthly_key_cells": {
+    "E3": {
+      "value": 2027,
+      "number_format": "0"
+    },
+    "B70": {
+      "value": "Single",
+      "number_format": "General"
+    },
+    "B73": {
+      "value": 16600,
+      "number_format": "#,##0"
+    },
+    "B74": {
+      "value": 33200,
+      "number_format": "#,##0"
+    },
+    "B89": {
+      "value": 0.153,
+      "number_format": "0.0%"
+    },
+    "B90": {
+      "value": 0.2,
+      "number_format": "0.0%"
+    },
+    "B91": {
+      "value": 0.05,
+      "number_format": "0.0%"
+    },
+    "B33": {
+      "value": 0.1,
+      "number_format": "0.0%"
+    },
+    "B34": {
+      "value": 0.2,
+      "number_format": "0.0%"
+    },
+    "B35": {
+      "value": 0.1,
+      "number_format": "0.0%"
+    },
+    "B36": {
+      "value": 0.05,
+      "number_format": "0.0%"
+    },
+    "B37": {
+      "value": 0,
+      "number_format": "0.0%"
+    },
+    "B38": {
+      "value": 0.03,
+      "number_format": "0.0%"
+    },
+    "B42": {
+      "value": "=INDEX(Country_Tax!$B$76:$H$76,Country_Tax!$B$84)",
+      "number_format": "General"
+    },
+    "B43": {
+      "value": "=INDEX(Country_Tax!$B$77:$H$77,Country_Tax!$B$84)",
+      "number_format": "General"
+    },
+    "B44": {
+      "value": "=INDEX(Country_Tax!$B$78:$H$78,Country_Tax!$B$84)",
+      "number_format": "General"
+    },
+    "B45": {
+      "value": "=INDEX(Country_Tax!$B$79:$H$79,Country_Tax!$B$84)",
+      "number_format": "General"
+    }
+  },
+  "brackets": [
+    {
+      "row": 78,
+      "label": "1st",
+      "single_up_to": 12800,
+      "mfj_up_to": 25600,
+      "rate": 0.1
+    },
+    {
+      "row": 79,
+      "label": "2nd",
+      "single_up_to": 52025,
+      "mfj_up_to": 104050,
+      "rate": 0.12
+    },
+    {
+      "row": 80,
+      "label": "3rd",
+      "single_up_to": 109125,
+      "mfj_up_to": 218250,
+      "rate": 0.22
+    },
+    {
+      "row": 81,
+      "label": "4th",
+      "single_up_to": 208325,
+      "mfj_up_to": 416650,
+      "rate": 0.24
+    },
+    {
+      "row": 82,
+      "label": "5th",
+      "single_up_to": 264550,
+      "mfj_up_to": 529100,
+      "rate": 0.32
+    },
+    {
+      "row": 83,
+      "label": "6th",
+      "single_up_to": 661375,
+      "mfj_up_to": 793650,
+      "rate": 0.35
+    },
+    {
+      "row": 84,
+      "label": "Top",
+      "single_up_to": 999999999,
+      "mfj_up_to": 999999999,
+      "rate": 0.37
+    }
+  ],
+  "countries": [
+    {
+      "country": "United States",
+      "book_currency": "USD",
+      "tax_year_start_month": 1,
+      "rules_year": 2027,
+      "basis": "2027 (Rev. Proc. 2026-35)"
+    },
+    {
+      "country": "South Korea (대한민국)",
+      "book_currency": "KRW",
+      "tax_year_start_month": 1,
+      "rules_year": 2027,
+      "basis": "2027 (current law; pension cap to Jun 2027)"
+    },
+    {
+      "country": "United Kingdom",
+      "book_currency": "GBP",
+      "tax_year_start_month": 4,
+      "rules_year": 2027,
+      "basis": "2027/28 (Class 4 rates as 2026/27)"
+    },
+    {
+      "country": "Canada",
+      "book_currency": "CAD",
+      "tax_year_start_month": 1,
+      "rules_year": 2027,
+      "basis": "2027 federal"
+    },
+    {
+      "country": "Australia",
+      "book_currency": "AUD",
+      "tax_year_start_month": 7,
+      "rules_year": 2027,
+      "basis": "2027–28"
+    },
+    {
+      "country": "New Zealand",
+      "book_currency": "NZD",
+      "tax_year_start_month": 4,
+      "rules_year": 2027,
+      "basis": "2027/28"
+    },
+    {
+      "country": "Singapore",
+      "book_currency": "SGD",
+      "tax_year_start_month": 1,
+      "rules_year": 2027,
+      "basis": "YA 2028 (YA 2024+ rates; MediSave 2026)"
+    }
+  ],
+  "dashboard_country_cell": {
+    "cell": "Dashboard!C3",
+    "value": "United States",
+    "formula": "=MATCH(Dashboard!$C$3,Country_Tax!$B$4:$H$4,0) @ Country_Tax!B84"
+  },
+  "income_samples": [
+    {
+      "row": 4,
+      "date": "2027-01-12",
+      "platform": "Upwork",
+      "currency": "USD",
+      "gross": 2400,
+      "fx": 1,
+      "client": "Acme SaaS",
+      "notes": "Onboarding copy, 2 milestones"
+    },
+    {
+      "row": 5,
+      "date": "2027-12-20",
+      "platform": "Gumroad",
+      "currency": "USD",
+      "gross": 380,
+      "fx": 1,
+      "client": "Storefront",
+      "notes": "Planner + prompt pack sales"
+    },
+    {
+      "row": 6,
+      "date": "2027-02-09",
+      "platform": "Direct Client",
+      "currency": "EUR",
+      "gross": 2600,
+      "fx": 1.08,
+      "client": "Müller GmbH",
+      "notes": "UX audit, invoice 2027-014"
+    },
+    {
+      "row": 7,
+      "date": "2027-02-23",
+      "platform": "Fiverr",
+      "currency": "USD",
+      "gross": 640,
+      "fx": 1,
+      "client": "Marketplace orders",
+      "notes": "2 research summary orders"
+    },
+    {
+      "row": 8,
+      "date": "2027-03-15",
+      "platform": "Upwork",
+      "currency": "USD",
+      "gross": 4800,
+      "fx": 1,
+      "client": "Northwind Labs",
+      "notes": "Landing page sprint"
+    },
+    {
+      "row": 9,
+      "date": "2027-03-28",
+      "platform": "Payhip",
+      "currency": "GBP",
+      "gross": 560,
+      "fx": 1.27,
+      "client": "Storefront",
+      "notes": "Template sales, March"
+    },
+    {
+      "row": 10,
+      "date": "2027-04-14",
+      "platform": "Direct Client",
+      "currency": "USD",
+      "gross": 6000,
+      "fx": 1,
+      "client": "Harbor & Co.",
+      "notes": "Retainer — April"
+    },
+    {
+      "row": 11,
+      "date": "2027-05-06",
+      "platform": "Gumroad",
+      "currency": "USD",
+      "gross": 720,
+      "fx": 1,
+      "client": "Storefront",
+      "notes": "Digital product sales"
+    },
+    {
+      "row": 12,
+      "date": "2027-05-21",
+      "platform": "Upwork",
+      "currency": "CAD",
+      "gross": 3300,
+      "fx": 0.74,
+      "client": "Maple Studio",
+      "notes": "Data clean-up project"
+    },
+    {
+      "row": 13,
+      "date": "2027-06-11",
+      "platform": "Fiverr",
+      "currency": "USD",
+      "gross": 1150,
+      "fx": 1,
+      "client": "Marketplace orders",
+      "notes": "Translation + proofreading"
+    },
+    {
+      "row": 14,
+      "date": "2027-07-02",
+      "platform": "Direct Client",
+      "currency": "USD",
+      "gross": 6500,
+      "fx": 1,
+      "client": "Harbor & Co.",
+      "notes": "Retainer — July"
+    },
+    {
+      "row": 15,
+      "date": "2027-08-19",
+      "platform": "Upwork",
+      "currency": "USD",
+      "gross": 3900,
+      "fx": 1,
+      "client": "Lumen Analytics",
+      "notes": "Dashboard build"
+    },
+    {
+      "row": 16,
+      "date": "2027-09-08",
+      "platform": "Payhip",
+      "currency": "USD",
+      "gross": 890,
+      "fx": 1,
+      "client": "Storefront",
+      "notes": "Template sales, September"
+    },
+    {
+      "row": 17,
+      "date": "2027-10-15",
+      "platform": "Direct Client",
+      "currency": "EUR",
+      "gross": 5200,
+      "fx": 1.09,
+      "client": "Frankfurt Workshop",
+      "notes": "2-day workshop, inv. 2027-061"
+    },
+    {
+      "row": 18,
+      "date": "2027-11-27",
+      "platform": "Gumroad",
+      "currency": "USD",
+      "gross": 1240,
+      "fx": 1,
+      "client": "Storefront",
+      "notes": "Black Friday bundle"
+    }
+  ],
+  "expense_samples": [
+    {
+      "row": 4,
+      "date": "2027-01-05",
+      "category": "Software & Subscriptions",
+      "vendor": "Adobe Creative Cloud",
+      "amount": 59.99,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Card 4417",
+      "notes": "Monthly plan"
+    },
+    {
+      "row": 5,
+      "date": "2027-01-18",
+      "category": "Hardware & Equipment",
+      "vendor": "Apple Magic Keyboard",
+      "amount": 179,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Invoice 88214",
+      "notes": "Under $2,500 — expensed"
+    },
+    {
+      "row": 6,
+      "date": "2027-02-03",
+      "category": "Professional Services",
+      "vendor": "Accountant — Q4 review",
+      "amount": 350,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Invoice 2027-33",
+      "notes": "Bookkeeping + 1099"
+    },
+    {
+      "row": 7,
+      "date": "2027-02-28",
+      "category": "Home Office",
+      "vendor": "Home office — Q1 share",
+      "amount": 900,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Lease + utilities",
+      "notes": "Dedicated room"
+    },
+    {
+      "row": 8,
+      "date": "2027-03-02",
+      "category": "Internet & Phone",
+      "vendor": "Business internet (annual)",
+      "amount": 780,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "ISP statements",
+      "notes": "70% business use"
+    },
+    {
+      "row": 9,
+      "date": "2027-04-07",
+      "category": "Marketing & Ads",
+      "vendor": "Meta Ads — launch",
+      "amount": 120,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Ad receipts",
+      "notes": "Test campaign"
+    },
+    {
+      "row": 10,
+      "date": "2027-05-12",
+      "category": "Education & Books",
+      "vendor": "Tax & pricing course",
+      "amount": 199,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Card 4417",
+      "notes": "Keeps skills current"
+    },
+    {
+      "row": 11,
+      "date": "2027-06-20",
+      "category": "Software & Subscriptions",
+      "vendor": "Figma + Notion (annual)",
+      "amount": 288,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Invoices",
+      "notes": "Business workspace"
+    },
+    {
+      "row": 12,
+      "date": "2027-07-15",
+      "category": "Travel",
+      "vendor": "Client visit — rail + hotel",
+      "amount": 148.5,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Tickets, folio",
+      "notes": "Business purpose noted"
+    },
+    {
+      "row": 13,
+      "date": "2027-07-31",
+      "category": "Home Office",
+      "vendor": "Home office — Q2 share",
+      "amount": 900,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Lease + utilities",
+      "notes": "Dedicated room"
+    },
+    {
+      "row": 14,
+      "date": "2027-09-30",
+      "category": "Payment & Bank Fees",
+      "vendor": "Wise transfer fees",
+      "amount": 84,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Statements",
+      "notes": "Cross-border payouts"
+    },
+    {
+      "row": 15,
+      "date": "2027-10-12",
+      "category": "Hardware & Equipment",
+      "vendor": "27-inch monitor",
+      "amount": 549,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Invoice 91007",
+      "notes": "Desk setup"
+    },
+    {
+      "row": 16,
+      "date": "2027-10-31",
+      "category": "Home Office",
+      "vendor": "Home office — Q3 share",
+      "amount": 900,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Lease + utilities",
+      "notes": "Dedicated room"
+    },
+    {
+      "row": 17,
+      "date": "2027-11-30",
+      "category": "Home Office",
+      "vendor": "Home office — Q4 share",
+      "amount": 900,
+      "deductible_pct": 1,
+      "tax_deductible": "Yes",
+      "receipt": "Lease + utilities",
+      "notes": "Dedicated room"
+    }
+  ],
+  "totals": {
+    "sheets": 6,
+    "data_validations": 6,
+    "formula_cells": 1334,
+    "yellow_cells": 3226,
+    "charts": 2,
+    "formula_cells_unlocked": 0,
+    "formula_cells_locked": 1334
+  }
+}

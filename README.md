@@ -12,6 +12,31 @@ Enter your gross salary and just six spending categories, and this single-file H
 
 ---
 
+## ⚡ Fastest Start — 1 Excel + 1 GitHub Link + 1 Prompt
+
+**You only need three things: your Excel workbook, one GitHub link, and one line of prompt.**
+
+1. **Attach your workbook** — the `2027_Solopreneur_Profit_Expense_Tax_Dashboard_v2.xlsx` you bought (Gumroad · Payhip · Ko-fi) — to your AI agent chat (Claude, ChatGPT, Muse, Pickle, or a local Hermes + Ollama / LM Studio setup — independent tools, not affiliated or endorsed).
+2. **Paste this one line** (English workbook · public skill: https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/tax-dashboard-en):
+
+```text
+Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/tax-dashboard-en (SKILL.md) and use it with my attached Excel workbook: ask me the setup questions one short batch at a time, then fill in my income and expenses. Work only on a copy, never overwrite my original, keep all 1,334 formulas intact, recalculate, verify 0 errors, and give me the KPI summary, quarterly tax due dates and review checklist.
+```
+
+   **Korean workbook edition** — `2027_1인사업자_수익지출세금_대시보드_v2_KR.xlsx` · https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/tax-dashboard-kr:
+
+```text
+https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/tax-dashboard-kr 의 SKILL.md를 읽고 첨부한 엑셀 워크북에 적용해줘. 설정 질문은 한 번에 한 묶음씩 짧게 물어보고, 수입 자료와 지출 증빙을 받아서 사본의 노란 칸만 채워줘. 원본은 건드리지 말고 수식 1,334개는 그대로 보존하고, 재계산 후 오류 0건을 확인해서 KPI 요약·분기 납부 기한·검토 체크리스트를 알려줘.
+```
+
+3. **Answer the short questions** — the agent confirms the workbook and makes a working copy (`..._2027_mycopy.xlsx`, original untouched), asks country · tax year · book currency · sample rows, checks privacy masking, asks for income statements and then expense receipts one batch at a time, asks only about ambiguous items, fills **only the yellow cells**, keeps all **1,334 locked formulas**, recalculates (LibreOffice if available — otherwise it tells you clearly), verifies **0 errors**, and returns a **KPI summary + quarterly tax due dates + open review checklist**.
+
+- **No AI?** The workbook works fully by hand — yellow cells and dropdowns are all you need.
+- **Cloud or local?** A cloud AI receives whatever you upload — mask sensitive data first. Prefer zero upload? Use a local agent (Hermes + a local model via Ollama / LM Studio).
+- **Open-core:** the paid `.xlsx` workbook ships with your marketplace purchase; the skill files (`SKILL.md`, `AI_AGENT_GUIDE.md`, `workbook_schema.json`, `scripts/fill_dashboard.py`) are published openly in this repo — [`skills/tax-dashboard-en/`](./skills/tax-dashboard-en/) and [`skills/tax-dashboard-kr/`](./skills/tax-dashboard-kr/).
+
+---
+
 ## 🧭 This repository is the **companion workflow** to the **"2027 Tax & Expense Dashboard" Excel workbook**
 
 **Run a quick check with this free web calculator first → then manage your whole year in the Excel dashboard.**
@@ -29,31 +54,32 @@ Enter your gross salary and just six spending categories, and this single-file H
 
 ---
 
-## 🤖 AI-Agent Ready — hand your tax bookkeeping to an AI agent (dashboard v2.0)
+## 🤖 AI-Agent Ready — use it by hand or with your personal AI agent (dashboard v2.0)
 
-**Use it by hand or with your personal AI agent — your choice.** The **2027 Tax & Expense Dashboard** (v2.0: **6 sheets · 7 countries · 9 currencies**, 1,334 built-in formulas) works fully manually with dropdowns and automatic calculations — and the same workbook is **compatible with personal AI agents such as Claude, ChatGPT, Muse (뮤즈), Pickle (피클), or a local agent like Hermes + Ollama / LM Studio** (independent tools; no affiliation or endorsement implied). Hand the agent `AI_AGENT_GUIDE.md`, or install the ready-made `tax-dashboard-bookkeeping-v2.skill` package.
+The **2027 Tax & Expense Dashboard** (v2.0: **6 sheets · 7 countries · 9 currencies · 1,334 formulas**) works fully manually — dropdowns and automatic calculations — and the same workbook is compatible with personal AI agents such as Claude, ChatGPT, Muse (뮤즈), Pickle (피클), or a local agent like Hermes + Ollama / LM Studio (independent tools; no affiliation or endorsement implied). Hand the agent the guide, or point it at the public skill link in the Fastest Start section above.
 
 It ships with an **AI-Agent Ready pack** — a 2-page human guide plus a full machine-readable spec for your AI agent:
 
 | File | For | What it is |
 | --- | --- | --- |
 | `Human_Quickstart_2p.pdf` | **You** | 2-page quick start: 3-step tax year setup, masking checklist, cloud vs local AI, 5 review checks, disclaimer |
-| `AI_AGENT_GUIDE.md` | **Your AI agent** | Complete spec: exact sheet/column/cell ranges, dropdown values, formula-protection rules, ingestion workflow, verification checklist |
+| `AI_AGENT_GUIDE.md` | **Your AI agent** | Complete spec: exact sheet/column/cell ranges, dropdown values, formula-protection rules, ingestion workflow, verification checklist (also public: [`skills/tax-dashboard-en/AI_AGENT_GUIDE.md`](./skills/tax-dashboard-en/AI_AGENT_GUIDE.md)) |
 | `AI_AGENT_GUIDE.pdf` | You (optional) | Printable reading copy of the same guide — curious what your agent was told? Read this |
-| `workbook_schema.json` | **Your AI agent** | Machine-readable schema of the shipped v2 workbook (sheets, columns, ranges, countries, currencies) |
-| `tax-dashboard-bookkeeping-v2.skill` | **Your AI agent** (optional) | Ready-to-install skill package: `SKILL.md`, this guide, the v2 workbook and `scripts/fill_dashboard.py` |
+| `workbook_schema.json` | **Your AI agent** | Machine-readable schema of the shipped v2 workbook (sheets, columns, ranges, countries, currencies) (also public: [`skills/tax-dashboard-en/workbook_schema.json`](./skills/tax-dashboard-en/workbook_schema.json)) |
+| `tax-dashboard-bookkeeping-v2.skill` | **Your AI agent** (optional) | Ready-to-install package: `SKILL.md`, guide, v2 workbook and `scripts/fill_dashboard.py` |
+| `skills/tax-dashboard-en/` (public GitHub) | **Your AI agent** | Conversation-first skill: `SKILL.md` (6-step interactive interview), guide, schema, `scripts/fill_dashboard.py` — no `.xlsx` inside; use your purchased workbook |
 
-**People read the 2-page PDF; the agent gets `AI_AGENT_GUIDE.md`.** Give the agent the guide, a copy of the workbook and your income/expense records (bank or platform CSV, PDF invoices, receipts). It writes **only the yellow input cells** on a copy, never overwrites formulas or the original, flags anything uncertain as `NEEDS_REVIEW`, and returns a change summary and review list.
+**People read the 2-page PDF; the agent gets `AI_AGENT_GUIDE.md` (or the public `SKILL.md`).** Give the agent the guide or skill link, a copy of the workbook and your income/expense records (masked bank or platform CSV, PDF invoices, receipts). It writes **only the yellow input cells** on a copy, never overwrites formulas (all 1,334 stay locked) or the original, flags anything uncertain as `NEEDS_REVIEW`, and returns a change summary and review list.
 
 **Built for 7 countries and 9 currencies.** Pick your country in `Dashboard!C3` (United States, South Korea, United Kingdom, Canada, Australia, New Zealand, Singapore) and the workbook sets the tax rules, book currency, tax-year start month and payment dates; income can be entered in any of 9 currencies (`USD`, `EUR`, `GBP`, `CAD`, `KRW`, `AUD`, `NZD`, `SGD`, `JPY`) at your own FX rate.
 
-- **Mask sensitive data first.** Remove or mask national ID / SSN, bank account and routing numbers, full card numbers (write `Card 4417` style), passwords and 2FA codes, and client names under NDA. Anything you upload to a cloud AI leaves your computer and may be processed by that provider.
+- **Mask sensitive data first.** Remove or mask national ID / SSN, bank account and routing numbers, full card numbers (write `Card 4417` style), home address, passwords and 2FA codes, and client names under NDA. Anything you upload to a cloud AI leaves your computer and may be processed by that provider.
 - **Cloud AI vs local agent.** Cloud assistants (ChatGPT, Claude, Gemini, …) are easiest — use masked files only. If you would rather upload nothing, run a **local agent: Hermes + a local model via Ollama or LM Studio** (14B–32B class with tool use is a practical minimum). Or skip AI — the workbook works fully by hand.
-- **Install the bundled skill — or turn the guide into your own.** The download includes a ready-to-install **`tax-dashboard-bookkeeping-v2.skill`** (`SKILL.md`, guide, v2 workbook and fill script) for Claude Code, Codex, Hermes and similar harnesses. Prefer your own agent? Once it has read the guide, ask: *“Turn AI_AGENT_GUIDE.md into a reusable skill for my tax bookkeeping.”* (한글: *“AI_AGENT_GUIDE.md를 내 세금 장부 정리용 스킬로 만들어 줘.”*) — next quarter it is one line: *“Use the tax-dashboard-bookkeeping skill on this quarter's statements.”*
-- **Run this calculator repo inside your agent.** `git clone https://github.com/hahwang0309/yearend-tax-check.git` — this repo is a **single `index.html` with zero external scripts, fonts or images and no server calls**. Clone it (or download `index.html`) into the agent's local folder and the agent can open it in its own browser/environment, run the quick check, and copy the results (Copy results / Save as CSV) into the dashboard.
-- **Review the AI's work (5 checks):** rows and dates appear once and inside your tax year · totals match platform statements · only dropdown categories and correct Yes/No, Deductible % · formulas intact and no `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?` · every review flag answered by you.
+- **Two ways to give the agent the skill.** Public link: paste the one-line prompt from **Fastest Start** (the agent reads `skills/tax-dashboard-en/SKILL.md` or `skills/tax-dashboard-kr/SKILL.md` from this repo). Installable package: use the bundled `tax-dashboard-bookkeeping-v2.skill` (or `-kr-v2.skill`) for Claude Code, Codex, Hermes and similar harnesses. Prefer your own agent? Once it has read the guide, ask: *“Turn AI_AGENT_GUIDE.md into a reusable skill for my tax bookkeeping.”* (한글: *“AI_AGENT_GUIDE.md를 내 세금 장부 정리용 스킬로 만들어 줘.”*)
+- **Run this calculator repo inside your agent.** `git clone https://github.com/hahwang0309/yearend-tax-check.git` — this repo is a **single `index.html` with zero external scripts, fonts or images and no server calls**. Clone it (or download `index.html`) into the agent's local folder and the agent can open it in its own environment, run the quick check, and copy the results into the dashboard.
+- **Review the AI's work (5 checks):** rows and dates appear once and inside your tax year · totals match platform statements · only dropdown categories and correct Yes/No, Deductible % · formulas intact (1,334) and no `#REF!`, `#DIV/0!`, `#VALUE!`, `#NAME?` · every review flag answered by you.
 - **Your responsibility.** The workbook and AI output are **planning tools, not tax or legal advice**. AI can be wrong or incomplete; you are responsible for the accuracy of every number you report or file. If you choose to share data with a cloud AI service you accept the privacy risk — otherwise use a local agent or don't use AI. Confirm final figures with a qualified tax professional before filing.
-- **Also available in Korean (`v2_KR`).** A fully Korean edition ships the Korean workbook (`2027_1인사업자_수익지출세금_대시보드_v2_KR.xlsx`, default country South Korea), `사용가이드_2p_요약_KR.pdf`, `AI_AGENT_GUIDE_KR.md/.pdf`, `workbook_schema_kr.json` and `tax-dashboard-bookkeeping-kr-v2.skill` — same 6 sheets · 7 countries · 9 currencies.
+- **Also available in Korean (`v2_KR`).** A fully Korean edition ships the Korean workbook (`2027_1인사업자_수익지출세금_대시보드_v2_KR.xlsx`, default country South Korea), `사용가이드_2p_요약_KR.pdf`, `AI_AGENT_GUIDE_KR.md/.pdf`, `workbook_schema_kr.json` and `tax-dashboard-bookkeeping-kr-v2.skill` — same 6 sheets · 7 countries · 9 currencies; its public skill is [`skills/tax-dashboard-kr/`](./skills/tax-dashboard-kr/).
 
 ---
 
@@ -109,3 +135,6 @@ This calculator provides **rough estimates for reference only** and does not gua
 - `index.html` — the calculator itself (single HTML file, zero external resources)
 - `README.md` — this English document (English default)
 - `README.ko.md` — Korean documentation
+- `skills/tax-dashboard-en/` — public English interactive skill: `SKILL.md` (6-step Interactive Interview Mode), `AI_AGENT_GUIDE.md`, `workbook_schema.json`, `scripts/fill_dashboard.py`
+- `skills/tax-dashboard-kr/` — public Korean interactive skill: `SKILL.md` (6단계 대화형 인터뷰 모드), `AI_AGENT_GUIDE_KR.md`, `workbook_schema_kr.json`, `scripts/fill_dashboard.py`
+- The paid `.xlsx` workbook (`2027_Solopreneur_Profit_Expense_Tax_Dashboard_v2.xlsx` / `..._v2_KR.xlsx`) is **not** in this repo — it ships with the marketplace purchase.
