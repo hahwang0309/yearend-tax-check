@@ -1,0 +1,1627 @@
+{
+  "schema_version": "1.0",
+  "product": "2027 Personal Budget & Subscription Tracker",
+  "note": "One product, two language editions (same geometry, same formulas). Pick the edition that matches the workbook the user has: en -> 2027_Personal_Budget_Subscription_Tracker_EN.xlsx, kr -> 2027_가계부_구독고정지출_트래커_KR.xlsx.",
+  "editions": {
+    "en": {
+      "schema_version": "1.0",
+      "product": "2027 Personal Budget & Subscription Tracker",
+      "language": "en",
+      "workbook": "2027_Personal_Budget_Subscription_Tracker_EN.xlsx",
+      "workbook_sha256": "eef2e2f59421ba9c5638875d9ea70be0c5ada19baac0981296f672bd7f3e0f04",
+      "generated": "2026-12-25",
+      "sheet_order": [
+        "Dashboard",
+        "Budget_Setup",
+        "Transactions",
+        "Subscriptions",
+        "Monthly_Summary",
+        "User_Guide"
+      ],
+      "font": "Calibri",
+      "number_format": {
+        "money": "#,##0.00",
+        "percent": "0.0%",
+        "date": "yyyy-mm-dd"
+      },
+      "golden_rule": "Write ONLY to unlocked (yellow) input cells listed below. Every formula cell is locked (sheet protection, no password) and must never be overwritten. Work on a copy.",
+      "sheets": {
+        "dashboard": {
+          "name": "Dashboard",
+          "role": "read-only KPI page",
+          "kpi_cards": [
+            {
+              "cell": "Dashboard!A5",
+              "label": "MONTHLY INCOME",
+              "value_cell": "A5",
+              "caption_formula": "=\"goal \"&TEXT(Budget_Setup!$B$7,\"#,##0\")&\" \"&Budget_Setup!$B$6&\" / mo\"",
+              "key": "monthly_income"
+            },
+            {
+              "cell": "Dashboard!C5",
+              "label": "MONTHLY SPEND",
+              "value_cell": "C5",
+              "caption_formula": "=\"budget \"&TEXT(Budget_Setup!$B$26+Subscriptions!$E$66,\"#,##0\")&\" \"&Budget_Setup!$B$6&\" / mo\"",
+              "key": "monthly_spend"
+            },
+            {
+              "cell": "Dashboard!E5",
+              "label": "NET SAVINGS / MO",
+              "value_cell": "E5",
+              "caption_formula": "=\"annual pace \"&TEXT(E5*12,\"#,##0\")&\" \"&Budget_Setup!$B$6",
+              "key": "net_savings_per_month"
+            },
+            {
+              "cell": "Dashboard!G5",
+              "label": "SAVINGS RATE",
+              "value_cell": "G5",
+              "caption_formula": "=\"goal \"&TEXT(Budget_Setup!$B$8,\"0%\")&\" · \"&IF(G5>=Budget_Setup!$B$8,\"on track\",\"below goal\")",
+              "key": "savings_rate"
+            },
+            {
+              "cell": "Dashboard!I5",
+              "label": "SUBSCRIPTIONS / MO",
+              "value_cell": "I5",
+              "caption_formula": "=\"annual \"&TEXT(I5*12,\"#,##0\")&\" · \"&COUNTIFS(Subscriptions!$I$6:$I$65,\"<>Cancel\",Subscriptions!$F$6:$F$65,\">0\")&\" active\"",
+              "key": "monthly_subscriptions"
+            },
+            {
+              "cell": "Dashboard!K5",
+              "label": "ANNUAL SUB LEAK",
+              "value_cell": "K5",
+              "caption_formula": "=\"Review/Cancel: \"&(COUNTIF(Subscriptions!$I$6:$I$65,\"Review\")+COUNTIF(Subscriptions!$I$6:$I$65,\"Cancel\"))&\" services · cancel to save\"",
+              "key": "annual_subscription_leak"
+            }
+          ],
+          "budget_vs_actual_table": {
+            "rows": "10-21 categories, 22 subscriptions, 23 total",
+            "columns": [
+              "Category",
+              "Budget / mo",
+              "Spent",
+              "Left",
+              "Used %"
+            ]
+          },
+          "renewal_alerts": {
+            "rows": "10-14 top 5 by next payment date"
+          },
+          "footer_note": "Dashboard!A43"
+        },
+        "setup": {
+          "name": "Budget_Setup",
+          "role": "plan settings",
+          "inputs": {
+            "year": "B5",
+            "currency": "B6",
+            "monthly_income_goal": "B7",
+            "savings_goal_pct": "B8",
+            "reporting_month": "B9",
+            "category_budgets": "B14:B25"
+          },
+          "category_list": "A14:A25",
+          "outputs": {
+            "category_budget_total": "B26",
+            "total_plan_with_subs": "B29",
+            "left_from_income_goal": "B30",
+            "planned_savings_rate": "B31",
+            "plan_status": "B32"
+          }
+        },
+        "transactions": {
+          "name": "Transactions",
+          "role": "300-row everyday spending log",
+          "data_range": "A6:G305",
+          "first_row": 6,
+          "last_row": 305,
+          "columns": {
+            "A": "date (YYYY-MM-DD)",
+            "B": "item",
+            "C": "category",
+            "D": "payment_method",
+            "E": "amount (number > 0)",
+            "F": "fixed_or_variable",
+            "G": "notes (optional)"
+          },
+          "formula_columns": {
+            "H": "month number (auto from date; 0 = outside plan year)"
+          },
+          "sample_rows": [
+            [
+              "2027-01-01",
+              "Apartment rent",
+              "Housing",
+              "Bank Transfer",
+              1600,
+              "Fixed",
+              "January rent"
+            ],
+            [
+              "2027-01-05",
+              "Internet 1 Gbps",
+              "Utilities",
+              "Auto-pay",
+              65,
+              "Fixed",
+              "Fibre plan"
+            ],
+            [
+              "2027-01-12",
+              "Electric & gas bill",
+              "Utilities",
+              "Auto-pay",
+              96,
+              "Variable",
+              ""
+            ],
+            [
+              "2027-01-12",
+              "Water bill",
+              "Utilities",
+              "Auto-pay",
+              42,
+              "Variable",
+              ""
+            ],
+            [
+              "2027-01-04",
+              "Trader Joe's",
+              "Groceries",
+              "Debit Card",
+              118.4,
+              "Variable",
+              "Weekly shop"
+            ],
+            [
+              "2027-01-17",
+              "Costco run",
+              "Groceries",
+              "Credit Card",
+              186.25,
+              "Variable",
+              "Bulk staples"
+            ],
+            [
+              "2027-01-25",
+              "Whole Foods",
+              "Groceries",
+              "Credit Card",
+              92.6,
+              "Variable",
+              ""
+            ],
+            [
+              "2027-01-29",
+              "Corner market",
+              "Groceries",
+              "Mobile Pay",
+              23.8,
+              "Variable",
+              "Milk & bread"
+            ],
+            [
+              "2027-01-10",
+              "Dinner with friends",
+              "Dining & Cafes",
+              "Credit Card",
+              86,
+              "Variable",
+              "Italian place"
+            ],
+            [
+              "2027-01-22",
+              "Coffee & brunch",
+              "Dining & Cafes",
+              "Mobile Pay",
+              24.5,
+              "Variable",
+              "Weekend"
+            ],
+            [
+              "2027-01-02",
+              "Subway monthly pass",
+              "Transport",
+              "Credit Card",
+              66,
+              "Fixed",
+              ""
+            ],
+            [
+              "2027-01-06",
+              "Gas fill-up",
+              "Transport",
+              "Credit Card",
+              48.2,
+              "Variable",
+              ""
+            ],
+            [
+              "2027-01-19",
+              "Pharmacy — vitamins",
+              "Health & Fitness",
+              "Debit Card",
+              38.9,
+              "Variable",
+              ""
+            ],
+            [
+              "2027-01-08",
+              "Car insurance",
+              "Insurance",
+              "Auto-pay",
+              142,
+              "Fixed",
+              "Monthly premium"
+            ],
+            [
+              "2027-01-15",
+              "Nike sneakers (sale)",
+              "Shopping",
+              "Credit Card",
+              89.99,
+              "Variable",
+              "30% off"
+            ],
+            [
+              "2027-01-27",
+              "Kitchen pans",
+              "Shopping",
+              "Credit Card",
+              54.3,
+              "Variable",
+              ""
+            ],
+            [
+              "2027-01-14",
+              "Movie tickets ×2",
+              "Entertainment",
+              "Mobile Pay",
+              31,
+              "Variable",
+              "Saturday evening"
+            ],
+            [
+              "2027-01-20",
+              "Udemy course",
+              "Education",
+              "Credit Card",
+              19.99,
+              "Variable",
+              "Python refresher"
+            ],
+            [
+              "2027-01-21",
+              "Haircut",
+              "Personal Care",
+              "Cash",
+              32,
+              "Variable",
+              ""
+            ],
+            [
+              "2027-01-28",
+              "Birthday gift for mom",
+              "Other",
+              "Credit Card",
+              45,
+              "Variable",
+              ""
+            ]
+          ]
+        },
+        "subscriptions": {
+          "name": "Subscriptions",
+          "role": "60-row recurring charge tracker",
+          "data_range": "A6:I65",
+          "first_row": 6,
+          "last_row": 65,
+          "columns": {
+            "A": "service",
+            "B": "category",
+            "C": "billing_cycle",
+            "D": "amount_per_cycle",
+            "G": "next_payment_date (YYYY-MM-DD)",
+            "H": "auto_renew",
+            "I": "status"
+          },
+          "formula_columns": {
+            "E": "monthly equivalent",
+            "F": "annual equivalent",
+            "J": "days to next payment",
+            "K": "D-Day alert",
+            "L": "savings if cancelled",
+            "N": "sort key (helper)"
+          },
+          "totals": {
+            "active_monthly": "E66",
+            "active_annual": "F66",
+            "savings_if_cancelled": "L67"
+          },
+          "sample_rows": [
+            [
+              "Netflix",
+              "Streaming",
+              "Monthly",
+              15.49,
+              "2027-01-05",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "Spotify Premium",
+              "Music",
+              "Monthly",
+              11.99,
+              "2027-01-12",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "iCloud+ 200GB",
+              "Cloud",
+              "Monthly",
+              2.99,
+              "2027-01-15",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "ChatGPT Plus",
+              "AI & Productivity",
+              "Monthly",
+              20,
+              "2027-01-20",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "Adobe Creative Cloud",
+              "Software",
+              "Monthly",
+              22.99,
+              "2027-02-01",
+              "Yes",
+              "Review"
+            ],
+            [
+              "Gym membership",
+              "Fitness & Health",
+              "Monthly",
+              45,
+              "2027-01-03",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "Amazon Prime",
+              "Shopping",
+              "Annual",
+              139,
+              "2027-03-14",
+              "Yes",
+              "Keep"
+            ],
+            [
+              "Disney+",
+              "Streaming",
+              "Monthly",
+              13.99,
+              "2027-01-08",
+              "No",
+              "Cancel"
+            ],
+            [
+              "The New York Times",
+              "News & Reading",
+              "Monthly",
+              17,
+              "2027-01-25",
+              "Yes",
+              "Review"
+            ],
+            [
+              "Amazon Music Unlimited",
+              "Music",
+              "Quarterly",
+              29.99,
+              "2027-02-10",
+              "Yes",
+              "Keep"
+            ]
+          ]
+        },
+        "summary": {
+          "name": "Monthly_Summary",
+          "role": "12-month cash flow",
+          "months": "A15:A26",
+          "income_input": "B15:B26",
+          "formula_columns": {
+            "C": "expenses",
+            "D": "subscriptions",
+            "E": "total outflow",
+            "F": "net savings",
+            "G": "savings rate",
+            "H": "cumulative savings",
+            "I": "plan",
+            "J": "variance"
+          },
+          "total_row": 27
+        },
+        "guide": {
+          "name": "User_Guide",
+          "role": "user guide"
+        }
+      },
+      "dropdowns": {
+        "currency": [
+          "USD",
+          "KRW",
+          "EUR",
+          "GBP",
+          "JPY",
+          "CAD",
+          "AUD"
+        ],
+        "reporting_month": [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
+        ],
+        "category": [
+          "Housing",
+          "Utilities",
+          "Groceries",
+          "Dining & Cafes",
+          "Transport",
+          "Health & Fitness",
+          "Insurance",
+          "Shopping",
+          "Entertainment",
+          "Education",
+          "Personal Care",
+          "Other"
+        ],
+        "payment_method": [
+          "Credit Card",
+          "Debit Card",
+          "Bank Transfer",
+          "Auto-pay",
+          "Mobile Pay",
+          "Cash",
+          "Other"
+        ],
+        "fixed_or_variable": [
+          "Fixed",
+          "Variable"
+        ],
+        "subscription_category": [
+          "Streaming",
+          "Music",
+          "Cloud",
+          "AI & Productivity",
+          "Software",
+          "Fitness & Health",
+          "News & Reading",
+          "Shopping",
+          "Finance",
+          "Other"
+        ],
+        "billing_cycle": [
+          "Monthly",
+          "Quarterly",
+          "Annual"
+        ],
+        "auto_renew": [
+          "Yes",
+          "No"
+        ],
+        "status": [
+          "Keep",
+          "Review",
+          "Cancel"
+        ],
+        "validations": [
+          {
+            "range": "C6:C305",
+            "list": "Budget_Setup!$A$14:$A$25"
+          },
+          {
+            "range": "D6:D305",
+            "list": "Credit Card,Debit Card,Bank Transfer,Auto-pay,Mobile Pay,Cash,Other"
+          },
+          {
+            "range": "F6:F305",
+            "list": "Fixed,Variable"
+          },
+          {
+            "range": "B6:B65",
+            "list": "Streaming,Music,Cloud,AI & Productivity,Software,Fitness & Health,News & Reading,Shopping,Finance,Other"
+          },
+          {
+            "range": "C6:C65",
+            "list": "Monthly,Quarterly,Annual"
+          },
+          {
+            "range": "H6:H65",
+            "list": "Yes,No"
+          },
+          {
+            "range": "I6:I65",
+            "list": "Keep,Review,Cancel"
+          },
+          {
+            "range": "B6",
+            "list": "USD,KRW,EUR,GBP,JPY,CAD,AUD"
+          },
+          {
+            "range": "B9",
+            "list": "Monthly_Summary!$A$15:$A$26"
+          }
+        ]
+      },
+      "bilingual": {
+        "category": [
+          [
+            "Housing",
+            "주거"
+          ],
+          [
+            "Utilities",
+            "공과금"
+          ],
+          [
+            "Groceries",
+            "식료품"
+          ],
+          [
+            "Dining & Cafes",
+            "외식·카페"
+          ],
+          [
+            "Transport",
+            "교통"
+          ],
+          [
+            "Health & Fitness",
+            "건강·운동"
+          ],
+          [
+            "Insurance",
+            "보험"
+          ],
+          [
+            "Shopping",
+            "쇼핑"
+          ],
+          [
+            "Entertainment",
+            "여가·문화"
+          ],
+          [
+            "Education",
+            "교육"
+          ],
+          [
+            "Personal Care",
+            "생활·미용"
+          ],
+          [
+            "Other",
+            "기타"
+          ]
+        ],
+        "payment_method": [
+          [
+            "Credit Card",
+            "신용카드"
+          ],
+          [
+            "Debit Card",
+            "체크카드"
+          ],
+          [
+            "Bank Transfer",
+            "계좌이체"
+          ],
+          [
+            "Auto-pay",
+            "자동이체"
+          ],
+          [
+            "Mobile Pay",
+            "간편결제"
+          ],
+          [
+            "Cash",
+            "현금"
+          ],
+          [
+            "Other",
+            "기타"
+          ]
+        ],
+        "fixed_or_variable": [
+          [
+            "Fixed",
+            "고정"
+          ],
+          [
+            "Variable",
+            "변동"
+          ]
+        ],
+        "subscription_category": [
+          [
+            "Streaming",
+            "스트리밍"
+          ],
+          [
+            "Music",
+            "음악"
+          ],
+          [
+            "Cloud",
+            "클라우드"
+          ],
+          [
+            "AI & Productivity",
+            "AI·생산성"
+          ],
+          [
+            "Software",
+            "소프트웨어"
+          ],
+          [
+            "Fitness & Health",
+            "운동·건강"
+          ],
+          [
+            "News & Reading",
+            "뉴스·구독"
+          ],
+          [
+            "Shopping",
+            "쇼핑"
+          ],
+          [
+            "Finance",
+            "금융"
+          ],
+          [
+            "Other",
+            "기타"
+          ]
+        ],
+        "billing_cycle": [
+          [
+            "Monthly",
+            "월간"
+          ],
+          [
+            "Quarterly",
+            "분기"
+          ],
+          [
+            "Annual",
+            "연간"
+          ]
+        ],
+        "auto_renew": [
+          [
+            "Yes",
+            "예"
+          ],
+          [
+            "No",
+            "아니오"
+          ]
+        ],
+        "status": [
+          [
+            "Keep",
+            "유지"
+          ],
+          [
+            "Review",
+            "검토"
+          ],
+          [
+            "Cancel",
+            "해지"
+          ]
+        ],
+        "month": [
+          [
+            "January",
+            "1월"
+          ],
+          [
+            "February",
+            "2월"
+          ],
+          [
+            "March",
+            "3월"
+          ],
+          [
+            "April",
+            "4월"
+          ],
+          [
+            "May",
+            "5월"
+          ],
+          [
+            "June",
+            "6월"
+          ],
+          [
+            "July",
+            "7월"
+          ],
+          [
+            "August",
+            "8월"
+          ],
+          [
+            "September",
+            "9월"
+          ],
+          [
+            "October",
+            "10월"
+          ],
+          [
+            "November",
+            "11월"
+          ],
+          [
+            "December",
+            "12월"
+          ]
+        ]
+      },
+      "rules": [
+        "Transactions excludes subscriptions: a subscription goes ONLY on the Subscriptions sheet. Monthly_Summary adds the active (Status != Cancel) subscription monthly total on top of Transactions.",
+        "Month column H = MONTH(date) if the date is inside the plan year (Budget_Setup B5), else 0.",
+        "Monthly_Summary months with no income and no transaction stay blank.",
+        "Only Status Keep / Review / Cancel; Cancel rows are excluded from the active total but included in savings_if_cancelled (Review + Cancel).",
+        "D-Day alert and days-to-next use TODAY(); they update every time the file is recalculated.",
+        "Sample data is one month (January 2027): Transactions rows 6-25, Subscriptions rows 6-15, Monthly_Summary B15. Clear those cells before writing real data (the fill script does it for you)."
+      ],
+      "current_sample_totals": {
+        "monthly_income": 5200,
+        "monthly_spend": 3058.97,
+        "net_savings": 2141.03,
+        "savings_rate": 0.4117,
+        "monthly_subscriptions": 157.04,
+        "annual_subscription_leak": 647.76,
+        "transactions_logged": 20,
+        "transactions_total": 2901.93,
+        "active_services": 9,
+        "active_annual": 1884.48,
+        "category_budget_total": 3660,
+        "total_plan_with_subs": 3817.04
+      }
+    },
+    "kr": {
+      "schema_version": "1.0",
+      "product": "2027 Personal Budget & Subscription Tracker",
+      "language": "kr",
+      "workbook": "2027_가계부_구독고정지출_트래커_KR.xlsx",
+      "workbook_sha256": "59ca0cac6eeb7403b5ab6378ff57386b89a587aeb9b6f2411461b4a0701d6cd8",
+      "generated": "2026-12-25",
+      "sheet_order": [
+        "대시보드",
+        "예산설정",
+        "거래내역",
+        "구독관리",
+        "월별요약",
+        "사용가이드"
+      ],
+      "font": "맑은 고딕",
+      "number_format": {
+        "money": "#,##0",
+        "percent": "0.0%",
+        "date": "yyyy-mm-dd"
+      },
+      "golden_rule": "Write ONLY to unlocked (yellow) input cells listed below. Every formula cell is locked (sheet protection, no password) and must never be overwritten. Work on a copy.",
+      "sheets": {
+        "dashboard": {
+          "name": "대시보드",
+          "role": "read-only KPI page",
+          "kpi_cards": [
+            {
+              "cell": "대시보드!A5",
+              "label": "월 총수입",
+              "value_cell": "A5",
+              "caption_formula": "=\"목표 \"&TEXT(예산설정!$B$7,\"#,##0\")&\" \"&예산설정!$B$6&\" / 월\"",
+              "key": "monthly_income"
+            },
+            {
+              "cell": "대시보드!C5",
+              "label": "월 총지출",
+              "value_cell": "C5",
+              "caption_formula": "=\"예산 \"&TEXT(예산설정!$B$26+구독관리!$E$66,\"#,##0\")&\" \"&예산설정!$B$6&\" / 월\"",
+              "key": "monthly_spend"
+            },
+            {
+              "cell": "대시보드!E5",
+              "label": "월 순저축",
+              "value_cell": "E5",
+              "caption_formula": "=\"연 환산 \"&TEXT(E5*12,\"#,##0\")&\" \"&예산설정!$B$6",
+              "key": "net_savings_per_month"
+            },
+            {
+              "cell": "대시보드!G5",
+              "label": "저축률",
+              "value_cell": "G5",
+              "caption_formula": "=\"목표 \"&TEXT(예산설정!$B$8,\"0%\")&\" · \"&IF(G5>=예산설정!$B$8,\"달성\",\"미달\")",
+              "key": "savings_rate"
+            },
+            {
+              "cell": "대시보드!I5",
+              "label": "월 고정구독 총액",
+              "value_cell": "I5",
+              "caption_formula": "=\"연 \"&TEXT(I5*12,\"#,##0\")&\" · 활성 \"&COUNTIFS(구독관리!$I$6:$I$65,\"<>해지\",구독관리!$F$6:$F$65,\">0\")&\"개\"",
+              "key": "monthly_subscriptions"
+            },
+            {
+              "cell": "대시보드!K5",
+              "label": "연 구독 누수 경고",
+              "value_cell": "K5",
+              "caption_formula": "=\"검토·해지 \"&(COUNTIF(구독관리!$I$6:$I$65,\"검토\")+COUNTIF(구독관리!$I$6:$I$65,\"해지\"))&\"건 — 해지하면 절약\"",
+              "key": "annual_subscription_leak"
+            }
+          ],
+          "budget_vs_actual_table": {
+            "rows": "10-21 categories, 22 subscriptions, 23 total",
+            "columns": [
+              "Category",
+              "Budget / mo",
+              "Spent",
+              "Left",
+              "Used %"
+            ]
+          },
+          "renewal_alerts": {
+            "rows": "10-14 top 5 by next payment date"
+          },
+          "footer_note": "대시보드!A43"
+        },
+        "setup": {
+          "name": "예산설정",
+          "role": "plan settings",
+          "inputs": {
+            "year": "B5",
+            "currency": "B6",
+            "monthly_income_goal": "B7",
+            "savings_goal_pct": "B8",
+            "reporting_month": "B9",
+            "category_budgets": "B14:B25"
+          },
+          "category_list": "A14:A25",
+          "outputs": {
+            "category_budget_total": "B26",
+            "total_plan_with_subs": "B29",
+            "left_from_income_goal": "B30",
+            "planned_savings_rate": "B31",
+            "plan_status": "B32"
+          }
+        },
+        "transactions": {
+          "name": "거래내역",
+          "role": "300-row everyday spending log",
+          "data_range": "A6:G305",
+          "first_row": 6,
+          "last_row": 305,
+          "columns": {
+            "A": "date (YYYY-MM-DD)",
+            "B": "item",
+            "C": "category",
+            "D": "payment_method",
+            "E": "amount (number > 0)",
+            "F": "fixed_or_variable",
+            "G": "notes (optional)"
+          },
+          "formula_columns": {
+            "H": "month number (auto from date; 0 = outside plan year)"
+          },
+          "sample_rows": [
+            [
+              "2027-01-01",
+              "아파트 월세",
+              "주거",
+              "계좌이체",
+              650000,
+              "고정",
+              "1월분 월세"
+            ],
+            [
+              "2027-01-25",
+              "아파트 관리비",
+              "주거",
+              "계좌이체",
+              182400,
+              "고정",
+              "1월분 관리비"
+            ],
+            [
+              "2027-01-12",
+              "한국전력 전기요금",
+              "공과금",
+              "자동이체",
+              68400,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-12",
+              "도시가스 요금",
+              "공과금",
+              "자동이체",
+              42100,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-12",
+              "수도요금",
+              "공과금",
+              "자동이체",
+              21300,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-05",
+              "통신비 (인터넷+휴대폰)",
+              "공과금",
+              "자동이체",
+              89000,
+              "고정",
+              "결합 요금제"
+            ],
+            [
+              "2027-01-04",
+              "이마트 장보기",
+              "식료품",
+              "신용카드",
+              187400,
+              "변동",
+              "주간 장보기"
+            ],
+            [
+              "2027-01-17",
+              "컬리 새벽배송",
+              "식료품",
+              "간편결제",
+              92600,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-10",
+              "친구와 저녁식사",
+              "외식·카페",
+              "신용카드",
+              78000,
+              "변동",
+              "강남 식당"
+            ],
+            [
+              "2027-01-22",
+              "카페 (주말)",
+              "외식·카페",
+              "간편결제",
+              12500,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-02",
+              "교통카드 충전",
+              "교통",
+              "신용카드",
+              55000,
+              "고정",
+              ""
+            ],
+            [
+              "2027-01-06",
+              "주유 (셀프)",
+              "교통",
+              "신용카드",
+              65000,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-19",
+              "약국 영양제",
+              "건강·운동",
+              "체크카드",
+              38900,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-08",
+              "실손보험료",
+              "보험",
+              "자동이체",
+              65000,
+              "고정",
+              "매달 자동이체"
+            ],
+            [
+              "2027-01-15",
+              "운동화 (세일)",
+              "쇼핑",
+              "신용카드",
+              89000,
+              "변동",
+              "30% 할인"
+            ],
+            [
+              "2027-01-27",
+              "주방용품",
+              "쇼핑",
+              "신용카드",
+              54300,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-14",
+              "영화관 2인",
+              "여가·문화",
+              "간편결제",
+              28000,
+              "변동",
+              "주말 저녁"
+            ],
+            [
+              "2027-01-20",
+              "온라인 강의 (파이썬)",
+              "교육",
+              "신용카드",
+              49000,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-21",
+              "미용실 커트",
+              "생활·미용",
+              "현금",
+              25000,
+              "변동",
+              ""
+            ],
+            [
+              "2027-01-28",
+              "어머니 생신 선물",
+              "기타",
+              "신용카드",
+              50000,
+              "변동",
+              ""
+            ]
+          ]
+        },
+        "subscriptions": {
+          "name": "구독관리",
+          "role": "60-row recurring charge tracker",
+          "data_range": "A6:I65",
+          "first_row": 6,
+          "last_row": 65,
+          "columns": {
+            "A": "service",
+            "B": "category",
+            "C": "billing_cycle",
+            "D": "amount_per_cycle",
+            "G": "next_payment_date (YYYY-MM-DD)",
+            "H": "auto_renew",
+            "I": "status"
+          },
+          "formula_columns": {
+            "E": "monthly equivalent",
+            "F": "annual equivalent",
+            "J": "days to next payment",
+            "K": "D-Day alert",
+            "L": "savings if cancelled",
+            "N": "sort key (helper)"
+          },
+          "totals": {
+            "active_monthly": "E66",
+            "active_annual": "F66",
+            "savings_if_cancelled": "L67"
+          },
+          "sample_rows": [
+            [
+              "넷플릭스",
+              "스트리밍",
+              "월간",
+              13500,
+              "2027-01-05",
+              "예",
+              "유지"
+            ],
+            [
+              "유튜브 프리미엄",
+              "스트리밍",
+              "월간",
+              14900,
+              "2027-01-09",
+              "예",
+              "유지"
+            ],
+            [
+              "쿠팡와우 멤버십",
+              "쇼핑",
+              "월간",
+              4990,
+              "2027-01-11",
+              "예",
+              "유지"
+            ],
+            [
+              "밀리의서재",
+              "뉴스·구독",
+              "연간",
+              99000,
+              "2027-05-02",
+              "예",
+              "유지"
+            ],
+            [
+              "챗GPT 플러스",
+              "AI·생산성",
+              "월간",
+              29000,
+              "2027-01-20",
+              "예",
+              "유지"
+            ],
+            [
+              "애플 아이클라우드 200GB",
+              "클라우드",
+              "월간",
+              3300,
+              "2027-01-15",
+              "예",
+              "유지"
+            ],
+            [
+              "헬스장 회원권",
+              "운동·건강",
+              "월간",
+              79000,
+              "2027-01-03",
+              "예",
+              "유지"
+            ],
+            [
+              "코웨이 정수기 렌탈",
+              "기타",
+              "월간",
+              39900,
+              "2027-01-14",
+              "예",
+              "검토"
+            ],
+            [
+              "멜론 스트리밍",
+              "음악",
+              "분기",
+              32700,
+              "2027-02-10",
+              "예",
+              "유지"
+            ],
+            [
+              "디즈니+",
+              "스트리밍",
+              "월간",
+              9900,
+              "2027-01-08",
+              "아니오",
+              "해지"
+            ]
+          ]
+        },
+        "summary": {
+          "name": "월별요약",
+          "role": "12-month cash flow",
+          "months": "A15:A26",
+          "income_input": "B15:B26",
+          "formula_columns": {
+            "C": "expenses",
+            "D": "subscriptions",
+            "E": "total outflow",
+            "F": "net savings",
+            "G": "savings rate",
+            "H": "cumulative savings",
+            "I": "plan",
+            "J": "variance"
+          },
+          "total_row": 27
+        },
+        "guide": {
+          "name": "사용가이드",
+          "role": "user guide"
+        }
+      },
+      "dropdowns": {
+        "currency": [
+          "USD",
+          "KRW",
+          "EUR",
+          "GBP",
+          "JPY",
+          "CAD",
+          "AUD"
+        ],
+        "reporting_month": [
+          "1월",
+          "2월",
+          "3월",
+          "4월",
+          "5월",
+          "6월",
+          "7월",
+          "8월",
+          "9월",
+          "10월",
+          "11월",
+          "12월"
+        ],
+        "category": [
+          "주거",
+          "공과금",
+          "식료품",
+          "외식·카페",
+          "교통",
+          "건강·운동",
+          "보험",
+          "쇼핑",
+          "여가·문화",
+          "교육",
+          "생활·미용",
+          "기타"
+        ],
+        "payment_method": [
+          "신용카드",
+          "체크카드",
+          "계좌이체",
+          "자동이체",
+          "간편결제",
+          "현금",
+          "기타"
+        ],
+        "fixed_or_variable": [
+          "고정",
+          "변동"
+        ],
+        "subscription_category": [
+          "스트리밍",
+          "음악",
+          "클라우드",
+          "AI·생산성",
+          "소프트웨어",
+          "운동·건강",
+          "뉴스·구독",
+          "쇼핑",
+          "금융",
+          "기타"
+        ],
+        "billing_cycle": [
+          "월간",
+          "분기",
+          "연간"
+        ],
+        "auto_renew": [
+          "예",
+          "아니오"
+        ],
+        "status": [
+          "유지",
+          "검토",
+          "해지"
+        ],
+        "validations": [
+          {
+            "range": "C6:C305",
+            "list": "예산설정!$A$14:$A$25"
+          },
+          {
+            "range": "D6:D305",
+            "list": "신용카드,체크카드,계좌이체,자동이체,간편결제,현금,기타"
+          },
+          {
+            "range": "F6:F305",
+            "list": "고정,변동"
+          },
+          {
+            "range": "B6:B65",
+            "list": "스트리밍,음악,클라우드,AI·생산성,소프트웨어,운동·건강,뉴스·구독,쇼핑,금융,기타"
+          },
+          {
+            "range": "C6:C65",
+            "list": "월간,분기,연간"
+          },
+          {
+            "range": "H6:H65",
+            "list": "예,아니오"
+          },
+          {
+            "range": "I6:I65",
+            "list": "유지,검토,해지"
+          },
+          {
+            "range": "B6",
+            "list": "USD,KRW,EUR,GBP,JPY,CAD,AUD"
+          },
+          {
+            "range": "B9",
+            "list": "월별요약!$A$15:$A$26"
+          }
+        ]
+      },
+      "bilingual": {
+        "category": [
+          [
+            "Housing",
+            "주거"
+          ],
+          [
+            "Utilities",
+            "공과금"
+          ],
+          [
+            "Groceries",
+            "식료품"
+          ],
+          [
+            "Dining & Cafes",
+            "외식·카페"
+          ],
+          [
+            "Transport",
+            "교통"
+          ],
+          [
+            "Health & Fitness",
+            "건강·운동"
+          ],
+          [
+            "Insurance",
+            "보험"
+          ],
+          [
+            "Shopping",
+            "쇼핑"
+          ],
+          [
+            "Entertainment",
+            "여가·문화"
+          ],
+          [
+            "Education",
+            "교육"
+          ],
+          [
+            "Personal Care",
+            "생활·미용"
+          ],
+          [
+            "Other",
+            "기타"
+          ]
+        ],
+        "payment_method": [
+          [
+            "Credit Card",
+            "신용카드"
+          ],
+          [
+            "Debit Card",
+            "체크카드"
+          ],
+          [
+            "Bank Transfer",
+            "계좌이체"
+          ],
+          [
+            "Auto-pay",
+            "자동이체"
+          ],
+          [
+            "Mobile Pay",
+            "간편결제"
+          ],
+          [
+            "Cash",
+            "현금"
+          ],
+          [
+            "Other",
+            "기타"
+          ]
+        ],
+        "fixed_or_variable": [
+          [
+            "Fixed",
+            "고정"
+          ],
+          [
+            "Variable",
+            "변동"
+          ]
+        ],
+        "subscription_category": [
+          [
+            "Streaming",
+            "스트리밍"
+          ],
+          [
+            "Music",
+            "음악"
+          ],
+          [
+            "Cloud",
+            "클라우드"
+          ],
+          [
+            "AI & Productivity",
+            "AI·생산성"
+          ],
+          [
+            "Software",
+            "소프트웨어"
+          ],
+          [
+            "Fitness & Health",
+            "운동·건강"
+          ],
+          [
+            "News & Reading",
+            "뉴스·구독"
+          ],
+          [
+            "Shopping",
+            "쇼핑"
+          ],
+          [
+            "Finance",
+            "금융"
+          ],
+          [
+            "Other",
+            "기타"
+          ]
+        ],
+        "billing_cycle": [
+          [
+            "Monthly",
+            "월간"
+          ],
+          [
+            "Quarterly",
+            "분기"
+          ],
+          [
+            "Annual",
+            "연간"
+          ]
+        ],
+        "auto_renew": [
+          [
+            "Yes",
+            "예"
+          ],
+          [
+            "No",
+            "아니오"
+          ]
+        ],
+        "status": [
+          [
+            "Keep",
+            "유지"
+          ],
+          [
+            "Review",
+            "검토"
+          ],
+          [
+            "Cancel",
+            "해지"
+          ]
+        ],
+        "month": [
+          [
+            "January",
+            "1월"
+          ],
+          [
+            "February",
+            "2월"
+          ],
+          [
+            "March",
+            "3월"
+          ],
+          [
+            "April",
+            "4월"
+          ],
+          [
+            "May",
+            "5월"
+          ],
+          [
+            "June",
+            "6월"
+          ],
+          [
+            "July",
+            "7월"
+          ],
+          [
+            "August",
+            "8월"
+          ],
+          [
+            "September",
+            "9월"
+          ],
+          [
+            "October",
+            "10월"
+          ],
+          [
+            "November",
+            "11월"
+          ],
+          [
+            "December",
+            "12월"
+          ]
+        ]
+      },
+      "rules": [
+        "Transactions excludes subscriptions: a subscription goes ONLY on the Subscriptions sheet. Monthly_Summary adds the active (Status != Cancel) subscription monthly total on top of Transactions.",
+        "Month column H = MONTH(date) if the date is inside the plan year (Budget_Setup B5), else 0.",
+        "Monthly_Summary months with no income and no transaction stay blank.",
+        "Only Status Keep / Review / Cancel; Cancel rows are excluded from the active total but included in savings_if_cancelled (Review + Cancel).",
+        "D-Day alert and days-to-next use TODAY(); they update every time the file is recalculated.",
+        "Sample data is one month (January 2027): Transactions rows 6-25, Subscriptions rows 6-15, Monthly_Summary B15. Clear those cells before writing real data (the fill script does it for you)."
+      ],
+      "current_sample_totals": {
+        "monthly_income": 4000000,
+        "monthly_spend": 2146640,
+        "net_savings": 1853360,
+        "savings_rate": 0.4633,
+        "monthly_subscriptions": 203740,
+        "annual_subscription_leak": 597600,
+        "transactions_logged": 20,
+        "transactions_total": 1942900,
+        "active_services": 9,
+        "active_annual": 2444880,
+        "category_budget_total": 2930000,
+        "total_plan_with_subs": 3133740
+      }
+    }
+  }
+}

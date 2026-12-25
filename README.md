@@ -83,6 +83,62 @@ It ships with an **AI-Agent Ready pack** — a 2-page human guide plus a full ma
 
 ---
 
+## 🧰 More open-core AI agent skills — 2027 Tracker Series (Budget · Habits & Fitness · Travel)
+
+The same **1 workbook + 1 GitHub link + 1 prompt** works for three more 2027 trackers. They follow the same **open-core** model: the paid `.xlsx` workbook ships with your marketplace purchase (Gumroad · Payhip · Ko-fi), and the agent-side files (`SKILL.md`, guide/schema, `scripts/fill_*.py`) are published openly here. Compatible with personal AI agents such as **Claude, ChatGPT, Muse (뮤즈), Pickle (피클)**, or a local **Hermes + Ollama / LM Studio** setup (independent tools; no affiliation or endorsement implied) — and the workbooks still work fully by hand.
+
+| Product (2027) | Workbook (paid) | Public skill | What the agent does |
+| --- | --- | --- | --- |
+| **Personal Budget & Subscription Tracker** · EN/KR | `2027_Personal_Budget_Subscription_Tracker_EN.xlsx` / `2027_가계부_구독고정지출_트래커_KR.xlsx` | [`skills/budget-subscription-tracker/`](./skills/budget-subscription-tracker/) (one bilingual skill) | Short setup interview → classifies card statements, receipts & subscription charges → fills the copy → six KPI numbers incl. annual subscription leak |
+| **Habit, Fitness & Meal Tracker** · EN | `2027_Habit_Fitness_Meal_Tracker_EN.xlsx` | [`skills/habit-fitness-tracker-en/`](./skills/habit-fitness-tracker-en/) | Daily spoken/typed check-in → habit Y marks, workout & meal/body rows → weekly numbers + coaching summary |
+| **Habit, Fitness & Meal Tracker** · KR | `2027_습관_운동_식단_체중_트래커_KR.xlsx` | [`skills/habit-fitness-tracker-kr/`](./skills/habit-fitness-tracker-kr/) | Same, Korean edition |
+| **All-in-One Travel Trip Planner** · EN | `2027_All_in_One_Travel_Trip_Planner_EN.xlsx` | [`skills/travel-trip-planner-en/`](./skills/travel-trip-planner-en/) | Reads flight / hotel / rental-car confirmations → bookings, day-by-day itinerary, budget split, packing list → Dashboard numbers |
+| **All-in-One Travel Trip Planner** · KR | `2027_여행일정_예산_준비물_올인원_플래너_KR.xlsx` | [`skills/travel-trip-planner-kr/`](./skills/travel-trip-planner-kr/) | Same, Korean edition |
+
+**One-line prompts** — attach your purchased workbook, then paste:
+
+1. **Budget & Subscription Tracker** — English workbook:
+
+```text
+Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/budget-subscription-tracker (SKILL.md) and use it with my attached workbook: ask your short setup questions in one batch, then classify my card statements, receipts and subscription charges into a copy of my budget tracker. Only fill the yellow input cells, keep all formulas locked, recalculate, verify 0 errors, and give me the six KPI numbers (income, spend, net savings, savings rate, subscriptions/mo, annual subscription leak).
+```
+
+   Korean workbook:
+
+```text
+https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/budget-subscription-tracker 의 SKILL.md를 읽고 첨부한 가계부·구독 트래커에 적용해줘. 설정 질문은 한 번에 한 묶음만 짧게 묻고, 카드 명세서·영수증·구독 결제 내역을 사본에 분류해 넣어줘. 노란 입력 칸만 채우고 수식은 그대로 둔 채 재계산해서 오류 0건을 확인하고, 핵심 지표 6개(월 소득, 월 지출, 순저축, 저축률, 월 구독료, 연간 구독 누수)를 알려줘.
+```
+
+2. **Habit, Fitness & Meal Tracker** — English workbook:
+
+```text
+Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/habit-fitness-tracker-en (SKILL.md) and use it with my attached workbook. I will give you my daily check-in (habits, workout, meals, water, sleep, weight) — write it into a copy of my tracker, yellow input cells only, recalculate, verify 0 errors, and give me this week's numbers and a short coaching summary.
+```
+
+   Korean workbook:
+
+```text
+https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/habit-fitness-tracker-kr 의 SKILL.md를 읽고 첨부한 습관·운동·식단 트래커에 적용해줘. 내가 말하는 하루 체크인(습관·운동·식단·물·수면·체중)을 사본에 기록하고, 노란 입력 칸만 채운 뒤 재계산해서 오류 0건을 확인하고 이번 주 수치와 짧은 주간 코칭 요약을 알려줘.
+```
+
+3. **All-in-One Travel Trip Planner** — English workbook:
+
+```text
+Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/travel-trip-planner-en (SKILL.md) and use it with my attached trip planner workbook. Here are my flight, hotel and rental-car confirmation emails: fill a new copy (Trip_Overview, Itinerary, Budget_Split, Packing_Checklist) — yellow input cells only — recalculate, verify 0 errors, and report the Dashboard numbers.
+```
+
+   Korean workbook:
+
+```text
+https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/travel-trip-planner-kr 의 SKILL.md를 읽고 첨부한 여행 플래너 워크북에 적용해줘. 항공·숙소·렌터카 예약 확인서를 읽어 새 사본(여행개요·일정표·예산정산·준비물체크)의 노란 입력 칸만 채우고, 재계산 후 오류 0건을 확인해서 대시보드 숫자를 보고해줘.
+```
+
+- **Open-core — no workbook inside:** these `skills/` folders contain no `.xlsx`. The agent uses the workbook you bought via `--workbook` (step 4 of each `SKILL.md`).
+- **Safe by design:** the agent works only on a copy, writes only the yellow input cells, leaves every locked formula intact, recalculates (LibreOffice if available) and checks 0 formula errors before reporting.
+- **Mask first:** card, account and passport numbers are not needed in the workbook — mask them before uploading to a cloud AI, or use a local Hermes + Ollama / LM Studio agent.
+
+---
+
 ## ✨ What this web calculator does (Step 1)
 
 - **6 commonly missed tax credits** — medical expenses & eyeglasses/contact lenses, monthly rent, pension savings · IRP, school uniforms & gym clothes, pre-school academy fees & cash medical bills, donations
@@ -137,4 +193,8 @@ This calculator provides **rough estimates for reference only** and does not gua
 - `README.ko.md` — Korean documentation
 - `skills/tax-dashboard-en/` — public English interactive skill: `SKILL.md` (6-step Interactive Interview Mode), `AI_AGENT_GUIDE.md`, `workbook_schema.json`, `scripts/fill_dashboard.py`
 - `skills/tax-dashboard-kr/` — public Korean interactive skill: `SKILL.md` (6단계 대화형 인터뷰 모드), `AI_AGENT_GUIDE_KR.md`, `workbook_schema_kr.json`, `scripts/fill_dashboard.py`
+- `skills/budget-subscription-tracker/` — public open-core skill for the 2027 Personal Budget & Subscription Tracker (EN/KR editions): `SKILL.md`, `workbook_schema.json`, `scripts/fill_budget.py`
+- `skills/habit-fitness-tracker-en/`, `skills/habit-fitness-tracker-kr/` — public open-core skill for the 2027 Habit, Fitness & Meal Tracker: `SKILL.md`, `references/AI_AGENT_GUIDE_*.md`, `references/workbook_schema_*.json`, `scripts/fill_tracker.py`
+- `skills/travel-trip-planner-en/`, `skills/travel-trip-planner-kr/` — public open-core skill for the 2027 All-in-One Travel Trip Planner: `SKILL.md`, `references/AI_AGENT_GUIDE_*.md`, `scripts/fill_trip.py`
 - The paid `.xlsx` workbook (`2027_Solopreneur_Profit_Expense_Tax_Dashboard_v2.xlsx` / `..._v2_KR.xlsx`) is **not** in this repo — it ships with the marketplace purchase.
+- The paid `.xlsx` workbooks for the three 2027 trackers above (budget & subscription, habit · fitness · meal, travel trip planner) are **not** in this repo either — they ship with the marketplace purchase.

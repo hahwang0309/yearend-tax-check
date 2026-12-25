@@ -81,6 +81,62 @@ Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/ski
 
 ---
 
+## 🧰 오픈코어 AI 에이전트 스킬 더 보기 — 2027 트래커 3종 (가계부·구독 · 습관·운동·식단 · 여행)
+
+같은 **엑셀 1개 + 깃헙 링크 1개 + 프롬프트 1줄** 방식을 2027 트래커 3종에도 그대로 씁니다. 모두 같은 **오픈코어** 구조입니다 — 유료 `.xlsx` 워크북은 마켓 구매(Gumroad · Payhip · Ko-fi) 시 제공되고, 에이전트용 파일(`SKILL.md`, 가이드·스키마, `scripts/fill_*.py`)은 이 저장소에 공개되어 있습니다. **Claude·ChatGPT·뮤즈(Muse)·피클(Pickle)** 같은 개인 AI 에이전트나 **로컬 Hermes + Ollama / LM Studio**에 맡길 수 있고, 워크북은 손으로 써도 됩니다(각 서비스와 공식 제휴·보증 관계 없는 호환 안내).
+
+| 상품 (2027) | 워크북 (유료) | 공개 스킬 | 에이전트가 하는 일 |
+| --- | --- | --- | --- |
+| **가계부·구독 트래커** · EN/KR | `2027_Personal_Budget_Subscription_Tracker_EN.xlsx` / `2027_가계부_구독고정지출_트래커_KR.xlsx` | [`skills/budget-subscription-tracker/`](./skills/budget-subscription-tracker/) (한 폴더에서 두 판 지원) | 짧은 설정 질문 → 카드 명세서·영수증·구독 결제 분류 → 사본 채우기 → 핵심 지표 6개(연간 구독 누수 포함) |
+| **습관·운동·식단 트래커** · EN | `2027_Habit_Fitness_Meal_Tracker_EN.xlsx` | [`skills/habit-fitness-tracker-en/`](./skills/habit-fitness-tracker-en/) | 말로/글로 한 하루 체크인 → 습관 Y 표시·운동·식단·체중 기록 → 주간 수치 + 코칭 요약 |
+| **습관·운동·식단 트래커** · KR | `2027_습관_운동_식단_체중_트래커_KR.xlsx` | [`skills/habit-fitness-tracker-kr/`](./skills/habit-fitness-tracker-kr/) | 한글판 동일 |
+| **여행 일정·예산·준비물 올인원 플래너** · EN | `2027_All_in_One_Travel_Trip_Planner_EN.xlsx` | [`skills/travel-trip-planner-en/`](./skills/travel-trip-planner-en/) | 항공·숙소·렌터카 예약 확인서 → 예약 정보·일정표·예산정산·준비물 체크리스트 → 대시보드 숫자 |
+| **여행 일정·예산·준비물 올인원 플래너** · KR | `2027_여행일정_예산_준비물_올인원_플래너_KR.xlsx` | [`skills/travel-trip-planner-kr/`](./skills/travel-trip-planner-kr/) | 한글판 동일 |
+
+**한 줄 프롬프트** — 구매한 워크북을 첨부한 뒤 붙여넣기:
+
+1. **가계부·구독 트래커** — 영문판:
+
+```text
+Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/budget-subscription-tracker (SKILL.md) and use it with my attached workbook: ask your short setup questions in one batch, then classify my card statements, receipts and subscription charges into a copy of my budget tracker. Only fill the yellow input cells, keep all formulas locked, recalculate, verify 0 errors, and give me the six KPI numbers (income, spend, net savings, savings rate, subscriptions/mo, annual subscription leak).
+```
+
+   한글판:
+
+```text
+https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/budget-subscription-tracker 의 SKILL.md를 읽고 첨부한 가계부·구독 트래커에 적용해줘. 설정 질문은 한 번에 한 묶음만 짧게 묻고, 카드 명세서·영수증·구독 결제 내역을 사본에 분류해 넣어줘. 노란 입력 칸만 채우고 수식은 그대로 둔 채 재계산해서 오류 0건을 확인하고, 핵심 지표 6개(월 소득, 월 지출, 순저축, 저축률, 월 구독료, 연간 구독 누수)를 알려줘.
+```
+
+2. **습관·운동·식단 트래커** — 영문판:
+
+```text
+Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/habit-fitness-tracker-en (SKILL.md) and use it with my attached workbook. I will give you my daily check-in (habits, workout, meals, water, sleep, weight) — write it into a copy of my tracker, yellow input cells only, recalculate, verify 0 errors, and give me this week's numbers and a short coaching summary.
+```
+
+   한글판:
+
+```text
+https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/habit-fitness-tracker-kr 의 SKILL.md를 읽고 첨부한 습관·운동·식단 트래커에 적용해줘. 내가 말하는 하루 체크인(습관·운동·식단·물·수면·체중)을 사본에 기록하고, 노란 입력 칸만 채운 뒤 재계산해서 오류 0건을 확인하고 이번 주 수치와 짧은 주간 코칭 요약을 알려줘.
+```
+
+3. **여행 일정·예산·준비물 올인원 플래너** — 영문판:
+
+```text
+Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/travel-trip-planner-en (SKILL.md) and use it with my attached trip planner workbook. Here are my flight, hotel and rental-car confirmation emails: fill a new copy (Trip_Overview, Itinerary, Budget_Split, Packing_Checklist) — yellow input cells only — recalculate, verify 0 errors, and report the Dashboard numbers.
+```
+
+   한글판:
+
+```text
+https://github.com/hahwang0309/yearend-tax-check/tree/main/skills/travel-trip-planner-kr 의 SKILL.md를 읽고 첨부한 여행 플래너 워크북에 적용해줘. 항공·숙소·렌터카 예약 확인서를 읽어 새 사본(여행개요·일정표·예산정산·준비물체크)의 노란 입력 칸만 채우고, 재계산 후 오류 0건을 확인해서 대시보드 숫자를 보고해줘.
+```
+
+- **오픈코어 — 워크북은 저장소에 없음:** `skills/` 폴더에는 `.xlsx`가 없습니다. 구매한 워크북을 `--workbook`으로 넘겨 쓰게 합니다(각 `SKILL.md` 4단계).
+- **안전 원칙:** 에이전트는 사본에만, 노란 입력 칸만 쓰고, 잠긴 수식은 그대로 두며, 재계산(LibreOffice가 있으면 자동) 후 수식 오류 0건을 확인하고 보고합니다.
+- **마스킹 먼저:** 카드·계좌·여권번호는 워크북에 넣지 말고, 클라우드 AI에 올리기 전에 가리세요. 업로드가 싫으면 로컬 Hermes + Ollama / LM Studio를 쓰세요.
+
+---
+
 ## ✨ 이 웹 계산기가 해주는 것 (Step 1)
 
 - **놓치기 쉬운 세액공제 6항목** — 의료비·안경/콘택트렌즈, 월세, 연금저축·IRP, 교복·체육복, 취학 전 학원비·현금 진료비, 기부금
@@ -134,4 +190,8 @@ Read the skill at https://github.com/hahwang0309/yearend-tax-check/tree/main/ski
 - `README.ko.md` — 한국어 문서 (이 문서)
 - `skills/tax-dashboard-kr/` — 공개 한국어 대화형 스킬: `SKILL.md`(6단계 대화형 인터뷰 모드), `AI_AGENT_GUIDE_KR.md`, `workbook_schema_kr.json`, `scripts/fill_dashboard.py`
 - `skills/tax-dashboard-en/` — 공개 영문 대화형 스킬: `SKILL.md`(Interactive Interview Mode), `AI_AGENT_GUIDE.md`, `workbook_schema.json`, `scripts/fill_dashboard.py`
+- `skills/budget-subscription-tracker/` — 2027 가계부·구독 트래커(영문판·한글판) 공개 오픈코어 스킬: `SKILL.md`, `workbook_schema.json`, `scripts/fill_budget.py`
+- `skills/habit-fitness-tracker-en/`, `skills/habit-fitness-tracker-kr/` — 2027 습관·운동·식단 트래커 공개 오픈코어 스킬: `SKILL.md`, `references/AI_AGENT_GUIDE_*.md`, `references/workbook_schema_*.json`, `scripts/fill_tracker.py`
+- `skills/travel-trip-planner-en/`, `skills/travel-trip-planner-kr/` — 2027 여행 일정·예산·준비물 올인원 플래너 공개 오픈코어 스킬: `SKILL.md`, `references/AI_AGENT_GUIDE_*.md`, `scripts/fill_trip.py`
 - 유료 `.xlsx` 워크북(`2027_1인사업자_수익지출세금_대시보드_v2_KR.xlsx` / `..._v2.xlsx`)은 **이 저장소에 없습니다** — 마켓 구매 시 제공됩니다.
+- 위 2027 트래커 3종(가계부·구독, 습관·운동·식단, 여행 플래너)의 유료 `.xlsx` 워크북도 **이 저장소에 없습니다** — 마켓 구매 시 제공됩니다.

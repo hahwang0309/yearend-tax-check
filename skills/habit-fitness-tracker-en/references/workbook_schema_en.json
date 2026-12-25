@@ -1,0 +1,1065 @@
+{
+ "schema_version": "1.0",
+ "product": "2027 Habit · Fitness · Meal Tracker",
+ "edition": "en",
+ "workbook": "2027_Habit_Fitness_Meal_Tracker_EN.xlsx",
+ "bytes": 92487,
+ "sha256": "42933e3a7476a0ccd2b166eafacfc86991cb36cb6eeca4b350a0f32b24943a12",
+ "sheets_order": [
+  "Dashboard",
+  "Profile_Goals",
+  "Habit_Log",
+  "Workout_Log",
+  "Meal_Body_Log",
+  "User_Guide"
+ ],
+ "conventions": {
+  "yellow_cells": "editable input cells (FFF8E1 fill, unlocked). Everything else is locked.",
+  "formula_cells": "calculated — never write to them; they recalculate on open (fullCalcOnLoad).",
+  "protection": "every sheet is protected WITHOUT a password; do not unprotect to write — write only yellow cells.",
+  "dates": "ISO yyyy-mm-dd; Excel dates are stored as date serials.",
+  "booleans": "Habit_Log uses the literal 'Y' for done and a blank cell for not done.",
+  "weight_unit": "Profile weight unit (kg or lb) applies to every weight column and goal."
+ },
+ "sheet_roles": {
+  "Dashboard": "KPI dashboard + charts + last 7 days + 53-week habit table. One input: as-of date C4.",
+  "Profile_Goals": "Profile, daily targets, 10 habit names (all inputs are yellow).",
+  "Habit_Log": "366-day habit grid: Y marks in C6:L371, calculated Done/Rate/Streak in M:O.",
+  "Workout_Log": "Workout sessions rows 5-204 with dropdowns and auto estimated kcal; MET reference table K4:N14.",
+  "Meal_Body_Log": "One row per day rows 5-204: weight, meals, calories, protein, water, sleep, condition; auto scoring M:Q.",
+  "User_Guide": "Read-only human guide; no inputs."
+ },
+ "sheets": {},
+ "key_cells": {
+  "Profile_Goals": {
+   "year": "C5",
+   "weight_unit": "C6",
+   "start_weight": "C7",
+   "goal_weight": "C8",
+   "height_cm": "C9",
+   "bmi_start_auto": "C10",
+   "bmi_goal_auto": "C11",
+   "to_goal_auto": "C12",
+   "weekly_workout_target": "C13",
+   "habit_success_threshold": "C14",
+   "weight_kg_auto": "C15",
+   "daily_targets": {
+    "calories_kcal": "C18",
+    "protein_g": "C19",
+    "water_L": "C20",
+    "sleep_h": "C21",
+    "steps": "C22"
+   },
+   "habit_names": "C26:C35"
+  },
+  "Dashboard": {
+   "as_of_date": "C4",
+   "kpi_cards_values_row": "6 (B,D,F,H,J,L)",
+   "last7_table": "B35:M41",
+   "weekly_table": "B45:G97",
+   "helper_cells_hidden_col_T": {
+    "week_start": "T2",
+    "week_end": "T3",
+    "days_elapsed": "T4",
+    "year_start": "T5",
+    "year_end": "T6",
+    "week1_start": "T7",
+    "current_weight": "T10",
+    "to_goal": "T11",
+    "week_habit_rate": "T12",
+    "total_workout_min": "T13",
+    "avg_water_7d": "T14",
+    "avg_sleep_7d": "T15"
+   }
+  },
+  "Habit_Log": {
+   "date_col_formula": "A6:A371",
+   "day_col": "B6:B371",
+   "habit_marks": "C6:L371",
+   "done": "M6:M371",
+   "rate": "N6:N371",
+   "streak": "O6:O371",
+   "habit_names_header": "C5:L5"
+  },
+  "Workout_Log": {
+   "input": [
+    "A5:G204",
+    "I5:I204"
+   ],
+   "est_kcal_formula": "H5:H204",
+   "met_table": {
+    "workout": "K5:K14",
+    "met": "L5:L14",
+    "intensity": "M5:M8",
+    "factor": "N5:N8"
+   }
+  },
+  "Meal_Body_Log": {
+   "input": "A5:L204",
+   "scoring_formula": {
+    "kcal_vs_target": "M5:M204",
+    "protein_pct": "N5:N204",
+    "water_pct": "O5:O204",
+    "sleep_delta": "P5:P204",
+    "targets_hit": "Q5:Q204"
+   }
+  }
+ },
+ "sheets_detail": {
+  "Dashboard": {
+   "dimensions": "A1:T99",
+   "freeze_panes": null,
+   "print_area": "'Dashboard'!$B$1:$M$99",
+   "sheet_protected": true,
+   "protection_password": false,
+   "tab_color": "000E4756",
+   "merged_cells": 35,
+   "editable_cells": {
+    "count": 1,
+    "rectangles": [
+     "C4"
+    ]
+   },
+   "formula_cells": {
+    "count": 426,
+    "rectangles_sample": [
+     "T2:T7",
+     "E4",
+     "I4",
+     "B6:B7",
+     "D6:D7",
+     "F6:F7",
+     "H6:H7",
+     "J6:J7",
+     "L6:L7",
+     "T10:T20",
+     "B35:E41",
+     "G35:M41",
+     "B45:G97"
+    ]
+   },
+   "data_validations": [],
+   "charts": [
+    {
+     "type": "ScatterChart",
+     "title": "Weight trend — every logged weight"
+    },
+    {
+     "type": "BarChart",
+     "title": "Weekly habit rate (% of 10 habits)"
+    }
+   ]
+  },
+  "Profile_Goals": {
+   "dimensions": "A1:D42",
+   "freeze_panes": null,
+   "print_area": "'Profile_Goals'!$A$1:$D$43",
+   "sheet_protected": true,
+   "protection_password": false,
+   "tab_color": "00137C8B",
+   "merged_cells": 12,
+   "editable_cells": {
+    "count": 22,
+    "rectangles": [
+     "C5:C9",
+     "C13:C14",
+     "C18:C22",
+     "C26:C35"
+    ]
+   },
+   "formula_cells": {
+    "count": 4,
+    "rectangles_sample": [
+     "C10:C12",
+     "C15"
+    ]
+   },
+   "data_validations": [
+    {
+     "range": "C6",
+     "type": "list",
+     "values": [
+      "kg",
+      "lb"
+     ]
+    }
+   ],
+   "charts": []
+  },
+  "Habit_Log": {
+   "dimensions": "A1:O371",
+   "freeze_panes": "C6",
+   "print_area": "'Habit_Log'!$A$1:$O$371",
+   "sheet_protected": true,
+   "protection_password": false,
+   "tab_color": "00F0685A",
+   "merged_cells": 3,
+   "editable_cells": {
+    "count": 3660,
+    "rectangles": [
+     "C6:L371"
+    ]
+   },
+   "formula_cells": {
+    "count": 1841,
+    "rectangles_sample": [
+     "C5:L5",
+     "O5:O371",
+     "A6:B371",
+     "M6:N371"
+    ]
+   },
+   "data_validations": [
+    {
+     "range": "C6:L371",
+     "type": "list",
+     "values": [
+      "Y"
+     ]
+    }
+   ],
+   "charts": []
+  },
+  "Workout_Log": {
+   "dimensions": "A1:N204",
+   "freeze_panes": "A5",
+   "print_area": "'Workout_Log'!$A$1:$N$204",
+   "sheet_protected": true,
+   "protection_password": false,
+   "tab_color": "004FA3AE",
+   "merged_cells": 4,
+   "editable_cells": {
+    "count": 1600,
+    "rectangles": [
+     "A5:G204",
+     "I5:I204"
+    ]
+   },
+   "formula_cells": {
+    "count": 200,
+    "rectangles_sample": [
+     "H5:H204"
+    ]
+   },
+   "data_validations": [
+    {
+     "range": "B5:B204",
+     "type": "list",
+     "values": [
+      "Running",
+      "Walking",
+      "Cycling",
+      "Swimming",
+      "Strength Training",
+      "HIIT",
+      "Yoga/Pilates",
+      "Home Workout",
+      "Sports",
+      "Other"
+     ]
+    },
+    {
+     "range": "C5:C204",
+     "type": "list",
+     "values": [
+      "Full Body",
+      "Upper Body",
+      "Lower Body",
+      "Core",
+      "Cardio",
+      "Mobility",
+      "Back",
+      "Arms & Shoulders",
+      "Glutes"
+     ]
+    },
+    {
+     "range": "G5:G204",
+     "type": "list",
+     "values": [
+      "Low",
+      "Moderate",
+      "High",
+      "Max"
+     ]
+    }
+   ],
+   "charts": []
+  },
+  "Meal_Body_Log": {
+   "dimensions": "A1:Q204",
+   "freeze_panes": "B5",
+   "print_area": "'Meal_Body_Log'!$A$1:$Q$204",
+   "sheet_protected": true,
+   "protection_password": false,
+   "tab_color": "00C9503F",
+   "merged_cells": 3,
+   "editable_cells": {
+    "count": 2400,
+    "rectangles": [
+     "A5:L204"
+    ]
+   },
+   "formula_cells": {
+    "count": 1001,
+    "rectangles_sample": [
+     "B4",
+     "M5:Q204"
+    ]
+   },
+   "data_validations": [
+    {
+     "range": "K5:K204",
+     "type": "list",
+     "values": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ]
+    }
+   ],
+   "charts": []
+  },
+  "User_Guide": {
+   "dimensions": "A1:E45",
+   "freeze_panes": null,
+   "print_area": "'User_Guide'!$A$1:$E$80",
+   "sheet_protected": true,
+   "protection_password": false,
+   "tab_color": "008AA0A6",
+   "merged_cells": 43,
+   "editable_cells": {
+    "count": 0,
+    "rectangles": []
+   },
+   "formula_cells": {
+    "count": 0,
+    "rectangles_sample": []
+   },
+   "data_validations": [],
+   "charts": []
+  }
+ },
+ "headers": {
+  "Habit_Log": {
+   "row4": [
+    "Date",
+    "Day",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "H7",
+    "H8",
+    "H9",
+    "H10",
+    "Done",
+    "Rate",
+    "Streak"
+   ],
+   "row5_habit_names": [
+    "Habit ▸",
+    null,
+    "Wake by 6:30",
+    "10,000 steps",
+    "Stretch 10 min",
+    "No sugary drinks",
+    "Veggies at 2 meals",
+    "No late-night snack",
+    "Take vitamins",
+    "Read 10 pages",
+    "Screen-free 1 h before bed",
+    "Protein at breakfast",
+    "of 10",
+    "done ÷ 10",
+    "≥ 70%"
+   ]
+  },
+  "Workout_Log": {
+   "row4": [
+    "Date",
+    "Workout",
+    "Body area",
+    "Minutes",
+    "Sets × reps",
+    "Distance (km)",
+    "Intensity",
+    "Est. kcal",
+    "Notes"
+   ],
+   "met_table_row4": [
+    "Workout",
+    "MET",
+    "Intensity",
+    "Factor"
+   ]
+  },
+  "Meal_Body_Log": {
+   "row4": [
+    "Date",
+    "Weight (kg)",
+    "Breakfast",
+    "Lunch",
+    "Dinner",
+    "Snacks",
+    "Calories (kcal)",
+    "Protein (g)",
+    "Water (L)",
+    "Sleep (h)",
+    "Condition (1–5)",
+    "Notes",
+    "Kcal vs target",
+    "Protein % goal",
+    "Water % goal",
+    "Sleep Δ (h)",
+    "Targets hit /4"
+   ]
+  }
+ },
+ "samples": {
+  "habit_marks_first_days": [
+   {
+    "date": "2027-01-01",
+    "y_columns": [
+     "C",
+     "D",
+     "I",
+     "J",
+     "L"
+    ],
+    "done": 5,
+    "rate": 0.5,
+    "streak": 0
+   },
+   {
+    "date": "2027-01-02",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "I",
+     "J"
+    ],
+    "done": 5,
+    "rate": 0.5,
+    "streak": 0
+   },
+   {
+    "date": "2027-01-03",
+    "y_columns": [
+     "D",
+     "E",
+     "G",
+     "I",
+     "J",
+     "L"
+    ],
+    "done": 6,
+    "rate": 0.6,
+    "streak": 0
+   },
+   {
+    "date": "2027-01-04",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "I",
+     "J",
+     "L"
+    ],
+    "done": 8,
+    "rate": 0.8,
+    "streak": 1
+   },
+   {
+    "date": "2027-01-05",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K"
+    ],
+    "done": 8,
+    "rate": 0.8,
+    "streak": 2
+   },
+   {
+    "date": "2027-01-06",
+    "y_columns": [
+     "C",
+     "D",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "done": 9,
+    "rate": 0.9,
+    "streak": 3
+   },
+   {
+    "date": "2027-01-07",
+    "y_columns": [
+     "D",
+     "E",
+     "F",
+     "G",
+     "I",
+     "J"
+    ],
+    "done": 6,
+    "rate": 0.6,
+    "streak": 0
+   },
+   {
+    "date": "2027-01-08",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "L"
+    ],
+    "done": 9,
+    "rate": 0.9,
+    "streak": 1
+   },
+   {
+    "date": "2027-01-09",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "done": 9,
+    "rate": 0.9,
+    "streak": 2
+   },
+   {
+    "date": "2027-01-10",
+    "y_columns": [
+     "C",
+     "D",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "L"
+    ],
+    "done": 8,
+    "rate": 0.8,
+    "streak": 3
+   },
+   {
+    "date": "2027-01-11",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K"
+    ],
+    "done": 9,
+    "rate": 0.9,
+    "streak": 4
+   },
+   {
+    "date": "2027-01-12",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "H",
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "done": 9,
+    "rate": 0.9,
+    "streak": 5
+   },
+   {
+    "date": "2027-01-13",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "H",
+     "I",
+     "J"
+    ],
+    "done": 8,
+    "rate": 0.8,
+    "streak": 6
+   },
+   {
+    "date": "2027-01-14",
+    "y_columns": [
+     "C",
+     "D",
+     "E",
+     "F",
+     "G",
+     "I",
+     "J",
+     "K",
+     "L"
+    ],
+    "done": 9,
+    "rate": 0.9,
+    "streak": 7
+   }
+  ],
+  "workouts": [
+   {
+    "date": "2027-01-02",
+    "workout": "Walking",
+    "area": "Cardio",
+    "minutes": 45,
+    "sets_reps": null,
+    "distance_km": 4.2,
+    "intensity": "Moderate",
+    "est_kcal": 206,
+    "notes": "Brisk walk with family"
+   },
+   {
+    "date": "2027-01-03",
+    "workout": "Strength Training",
+    "area": "Upper Body",
+    "minutes": 45,
+    "sets_reps": "4×10",
+    "distance_km": null,
+    "intensity": "Moderate",
+    "est_kcal": 294,
+    "notes": "Dumbbell press, rows, curls"
+   },
+   {
+    "date": "2027-01-05",
+    "workout": "Cycling",
+    "area": "Cardio",
+    "minutes": 40,
+    "sets_reps": null,
+    "distance_km": 14.5,
+    "intensity": "Moderate",
+    "est_kcal": 392,
+    "notes": "Riverside loop"
+   },
+   {
+    "date": "2027-01-06",
+    "workout": "Yoga/Pilates",
+    "area": "Full Body",
+    "minutes": 30,
+    "sets_reps": null,
+    "distance_km": null,
+    "intensity": "Low",
+    "est_kcal": 94,
+    "notes": "Mobility flow — tight hips"
+   },
+   {
+    "date": "2027-01-08",
+    "workout": "HIIT",
+    "area": "Full Body",
+    "minutes": 20,
+    "sets_reps": null,
+    "distance_km": null,
+    "intensity": "High",
+    "est_kcal": 251,
+    "notes": "4 rounds: burpees, squats, rows"
+   },
+   {
+    "date": "2027-01-09",
+    "workout": "Running",
+    "area": "Cardio",
+    "minutes": 32,
+    "sets_reps": null,
+    "distance_km": 5.1,
+    "intensity": "Moderate",
+    "est_kcal": 410,
+    "notes": "Easy zone-2 pace"
+   },
+   {
+    "date": "2027-01-11",
+    "workout": "Strength Training",
+    "area": "Lower Body",
+    "minutes": 50,
+    "sets_reps": "4×8",
+    "distance_km": null,
+    "intensity": "High",
+    "est_kcal": 392,
+    "notes": "Squats, deadlifts, lunges"
+   }
+  ],
+  "meals": [
+   {
+    "date": "2027-01-05",
+    "weight": 78.4,
+    "breakfast": "Overnight oats",
+    "lunch": "Chicken salad wrap",
+    "dinner": "Bibimbap, half rice",
+    "snacks": "Yogurt + almonds",
+    "calories": 1960,
+    "protein_g": 118,
+    "water_L": 2.2,
+    "sleep_h": 7,
+    "condition": 4,
+    "notes": "Back on track after the holidays",
+    "kcal_vs_target": -40,
+    "protein_pct": 0.9833,
+    "water_pct": 0.88,
+    "sleep_delta": -0.5,
+    "targets_hit": "1/4"
+   },
+   {
+    "date": "2027-01-06",
+    "weight": 78.1,
+    "breakfast": "Eggs + toast",
+    "lunch": "Lentil soup + salad",
+    "dinner": "Salmon, rice, greens",
+    "snacks": "Apple, peanut butter",
+    "calories": 2050,
+    "protein_g": 126,
+    "water_L": 2.4,
+    "sleep_h": 7.5,
+    "condition": 4,
+    "notes": "Full and steady all day",
+    "kcal_vs_target": 50,
+    "protein_pct": 1.05,
+    "water_pct": 0.96,
+    "sleep_delta": 0,
+    "targets_hit": "3/4"
+   },
+   {
+    "date": "2027-01-07",
+    "weight": 77.9,
+    "breakfast": "Yogurt + berries",
+    "lunch": "Turkey sandwich",
+    "dinner": "Tofu stir-fry + rice",
+    "snacks": "Mixed nuts",
+    "calories": 1880,
+    "protein_g": 109,
+    "water_L": 2,
+    "sleep_h": 6.5,
+    "condition": 3,
+    "notes": "Long meeting — slightly under",
+    "kcal_vs_target": -120,
+    "protein_pct": 0.9083,
+    "water_pct": 0.8,
+    "sleep_delta": -1,
+    "targets_hit": "1/4"
+   },
+   {
+    "date": "2027-01-08",
+    "weight": 78,
+    "breakfast": "Oatmeal + eggs",
+    "lunch": "Bibimbap",
+    "dinner": "Chicken + big salad",
+    "snacks": "Dark chocolate (2)",
+    "calories": 2120,
+    "protein_g": 131,
+    "water_L": 2.6,
+    "sleep_h": 7.5,
+    "condition": 4,
+    "notes": "Hit protein well",
+    "kcal_vs_target": 120,
+    "protein_pct": 1.0917,
+    "water_pct": 1.04,
+    "sleep_delta": 0,
+    "targets_hit": "4/4"
+   },
+   {
+    "date": "2027-01-09",
+    "weight": 77.8,
+    "breakfast": "Protein smoothie",
+    "lunch": "Leftover stir-fry",
+    "dinner": "Pasta + vegetables",
+    "snacks": "Yogurt",
+    "calories": 2210,
+    "protein_g": 104,
+    "water_L": 2.3,
+    "sleep_h": 8,
+    "condition": 4,
+    "notes": "Saturday pasta — a bit over, ok",
+    "kcal_vs_target": 210,
+    "protein_pct": 0.8667,
+    "water_pct": 0.92,
+    "sleep_delta": 0.5,
+    "targets_hit": "1/4"
+   },
+   {
+    "date": "2027-01-10",
+    "weight": 77.7,
+    "breakfast": "Eggs, avocado toast",
+    "lunch": "Chicken soup",
+    "dinner": "Fish + greens",
+    "snacks": "Fruit",
+    "calories": 1790,
+    "protein_g": 115,
+    "water_L": 2.1,
+    "sleep_h": 7.5,
+    "condition": 5,
+    "notes": "Light day, felt great",
+    "kcal_vs_target": -210,
+    "protein_pct": 0.9583,
+    "water_pct": 0.84,
+    "sleep_delta": 0,
+    "targets_hit": "1/4"
+   },
+   {
+    "date": "2027-01-11",
+    "weight": 77.5,
+    "breakfast": "Overnight oats",
+    "lunch": "Chicken salad wrap",
+    "dinner": "Beef, broccoli, rice",
+    "snacks": "Protein bar",
+    "calories": 1990,
+    "protein_g": 124,
+    "water_L": 2.5,
+    "sleep_h": 7,
+    "condition": 4,
+    "notes": "Leg day",
+    "kcal_vs_target": -10,
+    "protein_pct": 1.0333,
+    "water_pct": 1,
+    "sleep_delta": -0.5,
+    "targets_hit": "3/4"
+   },
+   {
+    "date": "2027-01-12",
+    "weight": 77.6,
+    "breakfast": "Yogurt + granola",
+    "lunch": "Tofu bowl",
+    "dinner": "Salmon + quinoa",
+    "snacks": "Almonds, handful",
+    "calories": 1940,
+    "protein_g": 128,
+    "water_L": 2.5,
+    "sleep_h": 7.5,
+    "condition": 4,
+    "notes": "Steady day",
+    "kcal_vs_target": -60,
+    "protein_pct": 1.0667,
+    "water_pct": 1,
+    "sleep_delta": 0,
+    "targets_hit": "4/4"
+   },
+   {
+    "date": "2027-01-13",
+    "weight": 77.4,
+    "breakfast": "Eggs + toast",
+    "lunch": "Chicken soup + salad",
+    "dinner": "Bibimbap",
+    "snacks": "Greek yogurt",
+    "calories": 2010,
+    "protein_g": 117,
+    "water_L": 2.2,
+    "sleep_h": 6.5,
+    "condition": 3,
+    "notes": "Slept late, hungry by 10 pm",
+    "kcal_vs_target": 10,
+    "protein_pct": 0.975,
+    "water_pct": 0.88,
+    "sleep_delta": -1,
+    "targets_hit": "1/4"
+   },
+   {
+    "date": "2027-01-14",
+    "weight": 77.2,
+    "breakfast": "Protein pancakes",
+    "lunch": "Turkey sandwich",
+    "dinner": "Kimchi chicken bowl",
+    "snacks": "Apple",
+    "calories": 1870,
+    "protein_g": 121,
+    "water_L": 2.4,
+    "sleep_h": 7.5,
+    "condition": 5,
+    "notes": "Down 1.2 kg since start",
+    "kcal_vs_target": -130,
+    "protein_pct": 1.0083,
+    "water_pct": 0.96,
+    "sleep_delta": 0,
+    "targets_hit": "3/4"
+   }
+  ],
+  "dashboard_kpi_sample": {
+   "as_of_date": "2027-01-14",
+   "cards": [
+    "77.2 kg",
+    "7.2 kg",
+    "88%",
+    "350 min",
+    "2.4 L",
+    "7.4 h"
+   ],
+   "card_subs": [
+    "Since start -1.2 kg",
+    "Goal 70.0 kg  ·  BMI 22.9",
+    "35 / 40 check-ins",
+    "This week 138 min  ·  4/4",
+    "Target 2.5 L/day",
+    "Target 7.5 h/night"
+   ],
+   "week_label": "Jan 11 – Jan 17, 2027   ·   day 4 of 7"
+  }
+ },
+ "verification": {
+  "totals": {
+   "formulas": 3472,
+   "yellow": 7683,
+   "dv": 6,
+   "charts": 2,
+   "merged": 100
+  },
+  "lock_audit": {
+   "unlocked_formula_cells": {
+    "Dashboard": 0,
+    "Profile_Goals": 0,
+    "Habit_Log": 0,
+    "Workout_Log": 0,
+    "Meal_Body_Log": 0,
+    "User_Guide": 0
+   },
+   "locked_yellow_cells": {
+    "Dashboard": 0,
+    "Profile_Goals": 0,
+    "Habit_Log": 0,
+    "Workout_Log": 0,
+    "Meal_Body_Log": 0,
+    "User_Guide": 0
+   },
+   "all_sheets_protected": true,
+   "any_password": false
+  },
+  "lo_recalc": {
+   "formula_cells": 3472,
+   "errors": 0
+  },
+  "python_formulas": {
+   "cells": 5802,
+   "errors": 0
+  },
+  "profile_sample": {
+   "bmi_start": 25.6,
+   "bmi_goal": 22.9,
+   "to_goal": 8.4,
+   "weight_kg": 78.4
+  }
+ },
+ "logic": {
+  "Habit_Log": {
+   "Date (A6:A371)": "DATE(year,1,1) then +1 until Dec 31; the 366th row is reserved for leap years and stays blank in 2027.",
+   "Done (M)": "COUNTIF(C:L,\"Y\")",
+   "Rate (N)": "Done / 10",
+   "Streak (O)": "1 + previous row's streak when Rate >= Profile habit threshold (C14), else 0.",
+   "Success rule": "a day counts toward the streak when Rate >= threshold (default 70%)."
+  },
+  "Workout_Log": {
+   "Est. kcal (H)": "ROUND(minutes/60 * MET(workout) * weight_kg * intensity_factor, 0); blank while workout or minutes is empty.",
+   "MET lookup": "INDEX/MATCH on K5:L14 (workout -> MET, kcal per kg per hour at moderate effort).",
+   "Intensity factor": "INDEX/MATCH on M5:N8 (Low 0.8, Moderate 1.0, High 1.2, Max 1.4).",
+   "Weight": "Profile C15 = starting weight converted to kg (lb x 0.45359237)."
+  },
+  "Meal_Body_Log": {
+   "Kcal vs target (M)": "calories - Profile calories target (C18). Hit = within +/-10% of the target.",
+   "Protein % goal (N)": "protein / Profile protein target (C19)",
+   "Water % goal (O)": "water / Profile water target (C20)",
+   "Sleep delta (P)": "sleep - Profile sleep target (C21)",
+   "Targets hit (Q)": "count of 0-4 targets met (kcal within +/-10%, protein >= target, water >= target, sleep >= target) shown as 'n/4'."
+  },
+  "Dashboard": {
+   "as_of_date (C4)": "drives every KPI, the last-7-days table and the weekly table; sample value 2027-01-14.",
+   "Current weight": "last logged weight (bottom-most row with a date <= as-of date).",
+   "To goal": "current weight - Profile goal weight (C8).",
+   "This week's habits": "SUM of Habit_Log Done for [week start (Mon) .. as-of date] / (10 * days elapsed in that window).",
+   "Workout time": "SUM of Workout_Log minutes (all logged sessions).",
+   "Avg water / sleep (7d)": "AVERAGEIFS over Meal_Body_Log for [as-of-6 .. as-of].",
+   "Last 7 days table": "INDEX/MATCH per day against Habit_Log, Workout_Log and Meal_Body_Log (first matching row per day).",
+   "Weekly habit rate (53 rows)": "Mon-Sun weeks starting from the week that contains Jan 1; days counted only up to the as-of date; blank until a week has elapsed.",
+   "Charts": "weight = scatter of Meal_Body_Log A5:B204; weekly bars = Dashboard F45:F97 with bar labels G45:G97 (every 4th week).",
+   "Hidden helper columns S:T": "intermediate values (week start/end, averages, week totals); do not edit."
+  },
+  "Profile_Goals": {
+   "BMI": "ROUND(IF(unit=lb, weight*0.45359237, weight) / (height_cm/100)^2, 1)",
+   "To goal (C12)": "start weight - goal weight",
+   "Weight (kg) C15": "start weight converted to kg if unit = lb"
+  }
+ },
+ "dropdown_values": {
+  "C6": [
+   "kg",
+   "lb"
+  ],
+  "C6:L371": [
+   "Y"
+  ],
+  "B5:B204": [
+   "Running",
+   "Walking",
+   "Cycling",
+   "Swimming",
+   "Strength Training",
+   "HIIT",
+   "Yoga/Pilates",
+   "Home Workout",
+   "Sports",
+   "Other"
+  ],
+  "C5:C204": [
+   "Full Body",
+   "Upper Body",
+   "Lower Body",
+   "Core",
+   "Cardio",
+   "Mobility",
+   "Back",
+   "Arms & Shoulders",
+   "Glutes"
+  ],
+  "G5:G204": [
+   "Low",
+   "Moderate",
+   "High",
+   "Max"
+  ],
+  "K5:K204": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ]
+ }
+}
